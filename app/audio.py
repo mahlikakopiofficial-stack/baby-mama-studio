@@ -29,8 +29,10 @@ def _write_subtitles(outputs: list, destination: Path, ffprobe_bin: str) -> floa
         except Exception:
             length = max(1.2, len(line["text"].split()) / 2.2)
         speaker = line.get("speaker", "narrator")
+        label = {"baby_mama": "Baby Mama", "baby_papa": "Baby Papa"}.get(speaker, "")
+        caption = f"{label}: {line['text']}" if label else line["text"]
         subtitles += [str(index), f"{_srt_time(cursor)} --> {_srt_time(cursor + length)}",
-                      f"{speaker}: {line['text']}", ""]
+                      caption, ""]
         cursor += length + 0.18
     destination.write_text("\n".join(subtitles), encoding="utf-8")
     return cursor
