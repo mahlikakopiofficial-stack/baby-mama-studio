@@ -18,7 +18,17 @@ This code does **not** generate finished animated video scenes. It creates story
 
 Higgsfield's developer API is a separate paid service with a prepaid API balance. A website plan does not automatically include API generation credit. Do not configure an API key, enable billing or submit paid generation without the responsible adult account owner choosing a model and approving the spending limit. See `docs/MEDIA_GENERATION.md`.
 
-## Windows setup
+## Windows setup (one-run helper)
+1. Install Python 3.11+ and FFmpeg, then download/clone this repository to your Windows PC.
+2. Open PowerShell in the repository folder and run:
+   ```powershell
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\\scripts\\setup_windows.ps1
+   ```
+   The helper creates `.env` if needed, explicitly keeps publishing disabled, installs local voice dependencies, verifies the catalogue, exports all 100 written episode packs, starts the API and worker in separate PowerShell windows, and opens the dashboard at `http://127.0.0.1:8000`.
+3. If you prefer manual setup, follow the steps below.
+
+## Manual Windows setup
 1. Install Python 3.11+ and FFmpeg (or Docker Desktop).
 2. Copy `.env.example` to `.env`. Keep `PUBLISHING_ENABLED=false` and `AUTO_PUBLISH=false`.
 3. Install dependencies:
