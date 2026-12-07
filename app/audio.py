@@ -43,7 +43,11 @@ def generate_voice_track(folder: Path, ffmpeg_bin: str = "ffmpeg",
                 continue
             target = audio_folder / f"line_{index:03}.mp3"
             voice = voices.get(line.get("speaker"), narrator_voice)
-            await edge_tts.Communicate(text, voice).save(str(target))
+            # Keep one recognisable narrator performance across every episode.
+            # Slightly upbeat delivery with clear, gentle emphasis for family storytelling.
+            await edge_tts.Communicate(
+                text, voice, rate="+4%", pitch="+2Hz", volume="+0%"
+            ).save(str(target))
             outputs.append((target, line))
 
     asyncio.run(synthesize())
