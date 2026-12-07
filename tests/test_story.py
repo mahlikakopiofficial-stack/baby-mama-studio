@@ -25,6 +25,12 @@ def test_story_pack_contains_script_shots_voice_lines_and_social_copy(tmp_path):
     assert episodes[1]["title"] in second_script
     assert first_script != second_script
     assert "Where Is Teddy?" not in first_script
+    import json
+    copy = json.loads((tmp_path / "first" / "social_copy.json").read_text(encoding="utf-8"))
+    assert copy["youtube_title"] and copy["youtube_description"]
+    assert copy["youtube_tags"] and copy["instagram_caption"] and copy["hashtags"]
+    assert "vertical" in copy["vertical_edit_notes"]
+    assert "little explorers" in first_script
 
 
 def test_all_100_generated_episodes_have_distinct_scripts_hooks_and_scene_actions(tmp_path):
