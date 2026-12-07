@@ -23,7 +23,7 @@ def test_scene_pack_creates_character_and_scene_prompts_without_provider_calls(t
     assert len(result["scenes"]) == 2
     assert result["provider_calls_made"] == 0
     assert result["spend_authorized"] is False
-    assert (tmp_path / "character_prompts" / "baby-mama.json").is_file()
+    assert (tmp_path / "character_prompts" / "baby_mama.json").is_file()
     assert (tmp_path / "scene_prompts" / "scene-01.json").is_file()
     first = json.loads((tmp_path / "scene_prompts" / "scene-01.json").read_text())
     assert len(first["character_reference_assets"]) == 2
