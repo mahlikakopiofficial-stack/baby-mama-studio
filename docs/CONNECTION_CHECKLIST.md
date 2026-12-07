@@ -1,41 +1,45 @@
 # Connection checklist
 
-Use this checklist when configuring the studio. Keep public publishing disabled until every required item is verified.
+Keep public publishing disabled until every required item is verified. Account permissions, OAuth, payment and public-release decisions must be handled by the responsible adult account owner.
 
-## 1. App
-- [ ] Deploy the API behind HTTPS.
-- [ ] Set `APP_ENV=production`.
-- [ ] Set a strong, unique `DASHBOARD_API_KEY`.
-- [ ] Replace the local SQLite database with managed PostgreSQL before running multiple instances.
-- [ ] Configure persistent private media storage and backups.
+## 1. App and hosting
+- [ ] Install Docker Desktop or Python 3.11+ and FFmpeg for local use.
+- [ ] For cloud use, deploy the API and a persistent worker behind HTTPS.
+- [ ] Set a strong, unique `DASHBOARD_API_KEY` in the deployment secret manager.
+- [ ] Use managed PostgreSQL and durable private media storage before production.
+- [ ] Configure backups, logs, health checks and an emergency publishing stop switch.
 
-## 2. Video and voice generation
-- [ ] Select an AI image/video/voice provider separately.
-- [ ] Confirm that the provider offers an API and that the intended account is allowed to use it.
-- [ ] Configure a spending/credit limit and stop-on-quota behavior.
-- [ ] Store provider credentials in the cloud secret manager.
-- [ ] Implement/test the provider adapter; the current repository does not yet call a video-generation API.
-- [ ] Generate one test scene and verify Baby Mama and Baby Papa character continuity.
-- [ ] Generate one landscape master and one separate vertical cut.
+## 2. Scripts, voice and animation
+- [x] 100 episode-specific story outlines and script generation are committed.
+- [ ] Install `requirements-media.txt` (Docker installs it automatically) to enable online AI voice generation.
+- [ ] Generate and listen to the pilot MP3 and review the SRT captions.
+- [ ] Select a video-generation provider and exact model; verify its current API schema, output limits and cost.
+- [ ] The adult account owner approves any API balance or spending cap before the video API is connected.
+- [ ] Generate a consistent character reference and test six scenes.
+- [ ] Edit the scene footage and voice into one 16:9 master and one separate 9:16 vertical cut.
 
 ## 3. YouTube
 - [ ] Adult channel owner creates the Google Cloud project and enables YouTube Data API.
 - [ ] Adult channel owner completes OAuth authorization.
 - [ ] Store OAuth client and token files outside Git.
 - [ ] Keep privacy set to `private` while testing.
-- [ ] Verify child-directed audience declaration and all synthetic-media disclosures that apply.
+- [ ] Verify made-for-kids audience declaration and synthetic-media disclosures.
 - [ ] Test one upload and verify its status in YouTube Studio.
 
 ## 4. Instagram
-- [ ] Adult account owner uses an eligible professional account.
-- [ ] Configure the Meta app and publishing permissions.
-- [ ] Set Graph API version, Instagram user ID and access token in secrets.
-- [ ] Configure object storage and a publicly reachable, object-specific media URL.
-- [ ] Verify the Reel container finishes processing before the publish step.
-- [ ] Test one post with the account owner.
+- [ ] Adult account owner uses an eligible Instagram professional account.
+- [ ] Configure the Meta app and the currently required publishing permissions.
+- [ ] Set Graph API version, Instagram user ID and access token in server-side secrets.
+- [ ] Configure object storage and an object-specific media URL that Meta can fetch.
+- [ ] Verify the Reel container finishes processing before publishing.
+- [ ] Test one post with the adult account owner.
 
 ## 5. Release
-- [ ] Both the full and vertical video pass quality checks.
-- [ ] Script, visuals, music and narration are reviewed.
-- [ ] No personal information or private family media is included.
-- [ ] Set `AUTO_PUBLISH=true` to arm the chosen platform list.\n- [ ] Set `PUBLISHING_ENABLED=true` only after explicit adult account-owner approval.\n- [ ] Confirm the dashboard reports automatic publishing ready before enabling public release.
+- [ ] Both the full and vertical video pass the technical QA check.
+- [ ] Script, visuals, music, narration and captions have been reviewed.
+- [ ] No private family media or personal information is included.
+- [ ] Keep `AUTO_PUBLISH=false` while testing.
+- [ ] Only the responsible adult account owner may authorize `AUTO_PUBLISH=true` and `PUBLISHING_ENABLED=true` after credentials, private test uploads and release checks are verified.
+- [ ] Confirm the dashboard reports automatic publishing ready before a public release.
+
+The repository is not deployed to cloud hosting, and animated footage is not yet generated. Passing CI verifies code and catalogue tests, not external account setup or successful public posting.
