@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from app.catalog import load_characters
+from app.scene_pipeline import build_scene_generation_pack
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENE_BEATS = [
@@ -225,6 +226,7 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
     }
     for name, content in assets.items():
         (destination / name).write_text(content, encoding="utf-8")
+    build_scene_generation_pack(episode["episode_id"], episode["title"], scenes, characters, destination)
     return {
         "script": str(destination / "script.md"),
         "shotlist": str(destination / "shotlist.json"),
