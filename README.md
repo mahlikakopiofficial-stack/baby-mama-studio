@@ -7,9 +7,10 @@
 - A permanent character bible and consistency prompt embedded into every generated scene.
 - Six-scene episode script, 240-second scene plan, dialogue/narration lines, visual prompts, 15–60 second short-form script and social copy.
 - Provider-neutral character and scene generation packs: one reference prompt per cast member, six separate scene prompt JSON files, continuity reference paths and a generation-status manifest. This preparation step makes no external provider calls and spends no credits.
-- Optional AI voice generation through the community-maintained `edge-tts` Python package, producing an MP3 voice track and SRT subtitles.
+- Optional AI voice generation through the community-maintained `edge-tts` Python package, producing separate full-episode and Short/Reel narration tracks with independently timed SRT captions.
 - Dashboard controls to generate/listen to the voice track and download a production ZIP.
-- FFprobe technical checks for the 16:9 full episode and 9:16 Short/Reel.
+- Local FFmpeg assembly from six uploaded scene clips, with burned-in captions and a separate six-beat 9:16 Short/Reel edit.
+- Strict FFprobe release gates: landscape must be 3–5 minutes and vertical must be 15–60 seconds; out-of-range duration blocks release.
 - YouTube and Instagram publishing adapters with disabled-by-default publishing and duplicate-send protection.
 
 ## What is not yet automated
@@ -57,9 +58,10 @@ This writes each episode's screenplay, shot list, voice lines, short-form script
 1. Select an episode in the dashboard and create a batch of one.
 2. When the worker marks it `awaiting_assets`, open or download its production pack.
 3. Select **Generate voice**; then **Play voice** to review the MP3 and check SRT subtitles.
-4. Use the character bible and scene prompts with an adult-authorized video provider to create the animation, then edit the master and vertical cut.
-5. Upload both MP4 files. They must pass the technical QA checks before publishing can proceed.
-6. Social publishing still requires authorized YouTube/Meta credentials and account-owner review.
+4. Generate the six scene clips and character references with a provider selected and authorized by the responsible account owner. Save each scene as MP4.
+5. Upload the six scene MP4s in the episode card, generate the voice tracks, then choose **Assemble episode + Short**. The local app builds the 16:9 master and a separate 9:16 six-beat Short with its own narration and captions.
+6. Review both finished exports and run the technical QA checks. Duration outside the platform targets blocks release.
+7. Publishing integrations remain off. Account authorization and any public release must be handled and reviewed by the responsible adult account owner.
 
 ## API
 - `GET /health`, `GET /api/configuration`, `GET /api/episodes`, `GET /api/characters`
@@ -67,7 +69,7 @@ This writes each episode's screenplay, shot list, voice lines, short-form script
 - `GET /api/jobs/{job_id}/script`
 - `POST /api/jobs/{job_id}/voice`, `GET /api/jobs/{job_id}/voice`
 - `GET /api/jobs/{job_id}/production-pack`
-- `POST /api/jobs/{job_id}/assets`, `POST /api/jobs/{job_id}/quality-check`
+- `POST /api/jobs/{job_id}/assets` (master, vertical, or scene_01–scene_06), `POST /api/jobs/{job_id}/assemble`, `POST /api/jobs/{job_id}/quality-check`
 - `POST /api/jobs/{job_id}/publish/{youtube|youtube_short|instagram}`
 
 Tests: `python scripts/verify_catalogue.py` and `pytest -q`.
