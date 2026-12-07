@@ -52,3 +52,5 @@ def test_assembly_requires_both_voice_tracks_and_builds_separate_short(tmp_path,
     assert len(commands) == 2
     assert "-filter_complex" in commands[1]
     assert "short_voiceover.mp3" in " ".join(commands[1])
+    assert commands[0][commands[0].index("-af") + 1].startswith("loudnorm=")
+    assert commands[1][commands[1].index("-af") + 1].startswith("loudnorm=")
