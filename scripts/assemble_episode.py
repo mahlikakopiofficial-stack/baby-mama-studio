@@ -62,7 +62,7 @@ def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
     with tempfile.TemporaryDirectory(prefix="baby-mama-") as temp:
         concat = Path(temp) / "clips.txt"
         concat.write_text("".join(
-            "file '" + str(path).replace("'", "'\\''") + "'\n" for path in clips
+            "file '" + path.as_posix().replace("'", "'\\''") + "'\n" for path in clips
         ), encoding="utf-8")
         master_command = [
             ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
