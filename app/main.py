@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 import secrets
+import os
 from fastapi import FastAPI, Depends, Header, HTTPException, UploadFile, File, Form
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -58,6 +59,21 @@ def dashboard():
         counts[item["status"]] = counts.get(item["status"], 0) + 1
     return {"episodes": len(list_episodes()), "jobs": len(jobs),
             "job_counts": counts, "publishing_enabled": settings.publishing_enabled}
+
+
+@app.get("/api/configuration", dependencies=[Depends(require_dashboard_key)])
+def configuration():
+    youtube_client = Path(os.getenv("YOUTUBE_CLIENT_SECRETS", "secrets/youtube-client.json"))
+    instagram_fields = all(os.getenv(key, "").strip() for key in
+                           ("META_GRAPH_VERSION", "INSTAGRAM_USER_ID", "INSTAGRAM_ACCESS_TOKEN"))
+    return {
+        "youtube_configured": youtube_client.is_file(),
+        "instagram_configured": instagram_fields,
+        "public_media_configured": bool(os.getenv("PUBLIC_MEDIA_BASE_URL", "").strip()),
+        "publishing_enabled": settings.publishing_enabled,
+        "video_generation_configured": False,
+        "notes": ["An external AI video provider has not been connected in this build."]
+    }
 
 
 @app.get("/api/episodes", dependencies=[Depends(require_dashboard_key)])
