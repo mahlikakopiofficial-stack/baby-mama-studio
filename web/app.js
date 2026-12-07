@@ -103,6 +103,13 @@ function renderJobs(jobs) {
       <div class="job-actions">
         <label>Full episode · 16:9<input type="file" accept="video/mp4" data-upload="master_video"></label>
         <label>Short/Reel · 9:16<input type="file" accept="video/mp4" data-upload="vertical_video"></label>
+        <label>Scene 1<input type="file" accept="video/mp4" data-upload="scene_01"></label>
+        <label>Scene 2<input type="file" accept="video/mp4" data-upload="scene_02"></label>
+        <label>Scene 3<input type="file" accept="video/mp4" data-upload="scene_03"></label>
+        <label>Scene 4<input type="file" accept="video/mp4" data-upload="scene_04"></label>
+        <label>Scene 5<input type="file" accept="video/mp4" data-upload="scene_05"></label>
+        <label>Scene 6<input type="file" accept="video/mp4" data-upload="scene_06"></label>
+        <button class="button button-small" data-assemble>Assemble episode + Short</button>
         <button class="button button-small" data-check>Run quality check</button>
         <button class="button button-small" data-script>Open script</button>
         <button class="button button-small" data-pack>Download production pack</button>
@@ -132,6 +139,18 @@ function renderJobs(jobs) {
         await refresh();
       } catch (error) { message.textContent = error.message; }
     }));
+    card.querySelector("[data-assemble]").addEventListener("click", async () => {
+      const message = card.querySelector(".job-message");
+      try {
+        message.textContent = "Assembling six scenes, full narration and separate vertical Short…";
+        const result = await api(`/api/jobs/${card.dataset.job}/assemble`, {method:"POST"});
+        const qc = result.quality_check;
+        message.textContent = qc.passed
+          ? "Both exports passed technical QA. Review the finished files before any release."
+          : "Assembly finished but QA is blocked: " + [...qc.master.blockers, ...qc.vertical.blockers].join(" ");
+        await refresh();
+      } catch (error) { message.textContent = error.message; }
+    });
     card.querySelector("[data-check]").addEventListener("click", async () => {
       const message = card.querySelector(".job-message");
       try {
@@ -160,7 +179,7 @@ function renderJobs(jobs) {
       try {
         message.textContent = "Generating AI voice and subtitles…";
         const result = await api(`/api/jobs/${card.dataset.job}/voice`, {method:"POST"});
-        message.textContent = `Voice track ready (${result.duration_seconds}s, ${result.segments} speech segments). Use Play voice to listen.`;
+        message.textContent = `Episode voice ready (${result.duration_seconds}s); separate Short voice ready (${result.short_duration_seconds}s). Use Play voice to review the full narration.`;
       } catch (error) { message.textContent = error.message; }
     });
     card.querySelector("[data-play-voice]").addEventListener("click", async () => {
