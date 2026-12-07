@@ -1,8 +1,9 @@
-"""Assemble generated scene clips into landscape and vertical episode videos.
+"""Assemble generated scene clips into captioned landscape and vertical videos.
 
 Run from the repository root:
   python scripts/assemble_episode.py storage/preproduction/BM-001
-Requires FFmpeg and six generated scene clips listed in scene_generation_manifest.json.
+Requires FFmpeg, a reviewed voiceover.mp3, and scene clips listed in the manifest.
+Subtitles are burned in when subtitles.srt exists.
 """
 import argparse
 import json
@@ -14,6 +15,16 @@ from pathlib import Path
 
 def run(command):
     subprocess.run(command, check=True)
+
+
+def _subtitle_filter(path: Path, font_size: int) -> str:
+    """Build an FFmpeg subtitles filter with Windows/POSIX path escaping."""
+    value = path.resolve().as_posix()
+    for old, new in (("\\", "\\\\"), (":", "\\:"), "'", "\\'"),
+                     (",", "\\,"), ("[", "\\["), ("]", "\\]")):
+        value = value.replace(old, new)
+    style = f"FontName=Arial,FontSize={font_size},Outline=2,Shadow=1,MarginV=48"
+    return f"subtitles='{value}':force_style='{style}'"
 
 
 def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
@@ -39,32 +50,52 @@ def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
 
     output = folder / "renders"
     output.mkdir(exist_ok=True)
-    master = output / f"{manifest['episode_id']}-master-16x9.mp4"
-    vertical = output / f"{manifest['episode_id']}-short-9x16.mp4"
+    episode_id = manifest["episode_id"]
+    master = output / f"{episode_id}-master-16x9.mp4"
+    vertical = output / f"{episode_id}-vertical-9x16.mp4"
+    subtitles = folder / "subtitles.srt"
     with tempfile.TemporaryDirectory(prefix="baby-mama-") as temp:
         concat = Path(temp) / "clips.txt"
         concat.write_text("".join(
-            "file '" + str(path).replace("'", "'\\''") + "'\n" for path in clips
+            "file '" + str(path).replace("'", "'\\''") + "'\\n" for path in clips
         ), encoding="utf-8")
-        run([ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
-             "-i", str(voice), "-map", "0:v:0", "-map", "1:a:0",
-             "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-             "-shortest", "-movflags", "+faststart", str(master)])
-    run([ffmpeg, "-y", "-i", str(master), "-vf",
-         "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-         "-movflags", "+faststart", str(vertical)])
-    subtitles = folder / "subtitles.srt"
+        master_command = [
+            ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
+            "-i", str(voice), "-map", "0:v:0", "-map", "1:a:0",
+        ]
+        if subtitles.is_file():
+            master_command += ["-vf", _subtitle_filter(subtitles, 24)]
+        master_command += [
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+            "-shortest", "-movflags", "+faststart", str(master)
+        ]
+        run(master_command)
+
+    vertical_filter = (
+        "scale=1080:1920:force_original_aspect_ratio=increase,"
+        "crop=1080:1920"
+    )
+    if subtitles.is_file():
+        vertical_filter += "," + _subtitle_filter(subtitles, 38)
+    run([
+        ffmpeg, "-y", "-i", str(master), "-vf", vertical_filter,
+        "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+        "-movflags", "+faststart", str(vertical)
+    ])
     return {
-        "episode_id": manifest["episode_id"],
+        "episode_id": episode_id,
         "master_video": str(master.relative_to(folder)),
         "vertical_video": str(vertical.relative_to(folder)),
         "subtitles": str(subtitles.relative_to(folder)) if subtitles.is_file() else None,
+        "subtitles_burned_in": subtitles.is_file(),
         "scene_count": len(clips),
         "publishing_performed": False,
-        "note": "Run the dashboard quality check on both MP4 files before any release."
+        "note": (
+            "Vertical export is a full-episode 9:16 reframing, not a 15–60 second Short. "
+            "Review framing, captions, audio and duration with the dashboard QA before release."
+        )
     }
 
 
