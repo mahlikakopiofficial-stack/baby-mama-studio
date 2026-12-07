@@ -41,8 +41,10 @@ def test_all_100_generated_episodes_have_distinct_scripts_hooks_and_scene_action
         hooks.add(short_script.splitlines()[0])
         scene_action_sets.add(tuple(scene["action"] for scene in shots))
         assert len(shots) == 6
+        assert len({scene["visual_prompt"] for scene in shots}) == 6
         assert all(episode["title"] in scene["visual_prompt"] for scene in shots)
         assert all(scene["action"] in scene["visual_prompt"] for scene in shots)
+        assert all("Camera and composition:" in scene["visual_prompt"] for scene in shots)
     assert len(scripts) == 100
     assert len(hooks) == 100
     assert len(scene_action_sets) == 100
