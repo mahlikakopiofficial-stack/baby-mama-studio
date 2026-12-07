@@ -10,5 +10,6 @@ def client(tmp_path):
     settings.storage_dir = tmp_path / "storage"
     settings.dashboard_api_key = ""
     settings.publishing_enabled = False
+    settings.auto_publish = False
     with TestClient(app) as test_client:
         yield test_client
