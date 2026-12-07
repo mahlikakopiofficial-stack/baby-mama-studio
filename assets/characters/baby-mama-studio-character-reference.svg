@@ -23,7 +23,7 @@
  <circle cx="-84" cy="124" r="18" fill="#e99183" opacity=".65"/><circle cx="84" cy="124" r="18" fill="#e99183" opacity=".65"/>
  <path d="M-68 -66 Q-125 -138 -167 -78 Q-128 -34 -67 -35Z" fill="#72d9c0" stroke="#369d8d" stroke-width="6"/>
  <circle cx="-75" cy="-56" r="20" fill="#9af0d8" stroke="#369d8d" stroke-width="5"/>
- <path d="M-20 250 L0 280 L20 250" fill="none" stroke="#fff" stroke-width="8"/>
+ <path d="M-28 266 Q-42 266 -42 252 Q-42 238 -28 238 Q-22 220 -5 228 Q7 214 20 230 Q38 228 40 246 Q53 260 35 270Z" fill="#fff" stroke="#e8b83e" stroke-width="5"/>
  <path d="M-100 387 Q-135 408 -75 418 L-18 418 Q-2 401 -26 387Z M45 387 Q25 407 78 418 L130 418 Q145 399 105 387Z" fill="#fff" stroke="#d6dce7" stroke-width="5"/>
  <text x="0" y="475" text-anchor="middle" font-family="Verdana" font-size="35" font-weight="bold" fill="#d18b15">BABY MAMA</text>
  <text x="0" y="515" text-anchor="middle" font-family="Verdana" font-size="21" fill="#43546d">Curious • Cheerful • Kind</text>
