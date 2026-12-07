@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/studio.sqlite
+      STORAGE_DIR: /storage
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data
+      - ./storage:/storage
+      - ./secrets:/studio/secrets:ro
+    restart: unless-stopped
+  worker:
+    build: .
+    command: python -m app.worker
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/studio.sqlite
+      STORAGE_DIR: /storage
+    volumes:
+      - ./data:/data
+      - ./storage:/storage
+      - ./secrets:/studio/secrets:ro
+    depends_on:
+      - api
+    restart: unless-stopped
