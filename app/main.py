@@ -405,10 +405,18 @@ async def upload_character_reference(job_id: str, character_id: str = Form(...),
     manifest_path = folder / "scene_generation_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     relative = target.relative_to(folder).as_posix()
+    matched = False
     for item in manifest.get("character_references", []):
         if item.get("character_id") == character_id:
             item["reference_asset"] = relative
             item["status"] = "uploaded"
+            matched = True
+    if not matched:
+        character = next(item for item in load_characters()["characters"] if item["id"] == character_id)
+        manifest.setdefault("character_references", []).append({
+            "character_id": character_id, "name": character["name"],
+            "reference_asset": relative, "status": "uploaded"
+        })
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     prompt_path = folder / "character_prompts" / f"{character_id}.json"
     if prompt_path.is_file():
