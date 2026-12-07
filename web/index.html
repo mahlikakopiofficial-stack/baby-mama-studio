@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baby Mama Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark">BM</div>
+    <div><div class="eyebrow">PRODUCTION WORKSPACE</div><h1>Baby Mama Studio</h1><p>Baby Mama &amp; Baby Papa · 100-episode series</p></div>
+  </div>
+  <div class="header-actions">
+    <span class="status" id="health">Connecting…</span>
+    <button id="set-key" class="button button-light">Dashboard key</button>
+  </div>
+</header>
+<main>
+  <section class="metrics">
+    <article><span>Episodes planned</span><strong id="metric-episodes">—</strong></article>
+    <article><span>Production jobs</span><strong id="metric-jobs">—</strong></article>
+    <article><span>Queued / active</span><strong id="metric-active">—</strong></article>
+    <article><span>Publishing</span><strong id="metric-publishing">—</strong></article>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><h2>Connection checklist</h2><p>Check each service before enabling automated publishing.</p></div><button id="refresh" class="button">Refresh</button></div>
+    <div class="config-grid" id="configuration"><p class="muted">Checking configuration…</p></div>
+    <div class="notice"><strong>Safe defaults:</strong> publishing is disabled until you configure credentials and deliberately enable it. YouTube uploads default to private. A responsible adult account owner must handle platform verification, OAuth and any paid services.</div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><h2>Episode catalogue</h2><p>Select up to 10 episodes to create a production batch.</p></div></div>
+    <div class="toolbar">
+      <select id="season"><option value="all">All seasons</option></select>
+      <input id="search" type="search" placeholder="Search by episode title…">
+      <button id="create-batch" class="button button-primary" disabled>Create batch (0)</button>
+    </div>
+    <div class="episode-grid" id="episodes"><p class="muted">Loading episodes…</p></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><h2>Production queue</h2><p>Workers create story packs first. Finished landscape and vertical media are uploaded separately.</p></div></div>
+    <div id="jobs" class="jobs"><p class="muted">No jobs yet.</p></div>
+  </section>
+
+  <section class="panel">
+    <h2>Production steps</h2>
+    <div class="steps">
+      <div><b>1 · Create batch</b><p>Select episode(s) above and create the batch.</p></div>
+      <div><b>2 · Generate story pack</b><p>The worker writes the script, shot list and narration draft.</p></div>
+      <div><b>3 · Generate media</b><p>Connect an approved video/voice/image provider separately, or add completed MP4 files.</p></div>
+      <div><b>4 · Upload both edits</b><p>Upload a 16:9 YouTube master and a separate 9:16 Short/Reel.</p></div>
+      <div><b>5 · Run quality checks</b><p>Both versions must pass basic technical checks before release.</p></div>
+      <div><b>6 · Publish</b><p>Publishing requires configuration, account authorization and explicit enablement.</p></div>
+    </div>
+  </section>
+  <footer>Baby Mama Studio · Original characters · Family-friendly stories</footer>
+</main>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
