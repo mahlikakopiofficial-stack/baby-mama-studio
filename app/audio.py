@@ -22,8 +22,8 @@ def _srt_time(seconds: float) -> str:
 
 
 def generate_voice_track(folder: Path, ffmpeg_bin: str = "ffmpeg",
-                         ffprobe_bin: str = "ffprobe", mama_voice: str = "en-US-AvaNeural",
-                         papa_voice: str = "en-US-AndrewNeural",
+                         ffprobe_bin: str = "ffprobe", mama_voice: str = "en-US-JennyNeural",
+                         papa_voice: str = "en-US-JennyNeural",
                          narrator_voice: str = "en-US-JennyNeural") -> dict:
     try:
         import edge_tts
