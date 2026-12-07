@@ -39,6 +39,14 @@ if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed." }
 & python -m pip install -r requirements-media.txt
 if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed." }
 
+Write-Host "Installing development checks..."
+& python -m pip install -r requirements-dev.txt
+if ($LASTEXITCODE -ne 0) { throw "Development dependency installation failed." }
+
+Write-Host "Running the full project test suite..."
+& python -m pytest -q
+if ($LASTEXITCODE -ne 0) { throw "Project tests failed. Setup stopped before launching the dashboard." }
+
 Write-Host "Checking the 100-episode catalogue..."
 & python scripts/verify_catalogue.py
 if ($LASTEXITCODE -ne 0) { throw "Catalogue verification failed." }
