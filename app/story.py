@@ -8,6 +8,14 @@ SCENE_BEATS = [
     "The big moment", "The reflection"
 ]
 SCENE_LENGTHS = [35, 40, 40, 45, 40, 40]
+SCENE_CAMERA = [
+    "wide establishing shot introducing the location and main characters",
+    "medium two-shot with a gentle push-in as the problem is discovered",
+    "over-the-shoulder close-up as the characters examine a story clue or object",
+    "child-eye-level tracking shot following the characters as they try their plan",
+    "expressive close-up followed by a reveal of the result",
+    "warm wide closing shot with a slow pull-back showing the completed activity",
+]
 
 
 def load_story_seeds() -> dict:
@@ -118,11 +126,14 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
     for number, ((key, action, narration, dialogue), duration) in enumerate(
         zip(scene_specs, SCENE_LENGTHS), start=1
     ):
+        camera_direction = SCENE_CAMERA[number - 1]
         visual = (
             f"Create a new original 3D family-animation shot for episode {episode['episode_id']} "
-            f"'{episode['title']}', scene {number}. Show this exact story beat: {action} "
-            f"Depict a different camera composition and physical action that specifically illustrates this beat; "
-            f"do not reuse a previous episode's pose, background, prop arrangement, or storyboard image. "
+            f"'{episode['title']}', scene {number} of 6. Show this exact story beat: {action} "
+            f"Camera and composition: {camera_direction}. Animate a clear story-specific physical action, "
+            "not a static character lineup. Use props and background details that belong to this episode. "
+            "Make this shot visually distinct from the other five scenes and never reuse another episode's "
+            "pose, background, prop arrangement, or storyboard image. "
             f"Characters: {character_descriptions}. Keep their established faces, skin tones, hair, "
             "signature accessories, outfit colors, and proportions consistent across the whole series. "
             "Warm cinematic lighting, expressive but gentle acting, safe child-friendly setting, 16:9, "
