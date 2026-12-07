@@ -59,7 +59,8 @@ function renderConfiguration(data) {
     ["YouTube", data.youtube_configured, data.youtube_configured ? "OAuth client file is present; token flow is completed on the server." : "Add OAuth client JSON and authorize a channel owner."],
     ["Instagram Reels", data.instagram_configured, data.instagram_configured ? "Required Meta environment fields are present." : "Add professional account ID, API version, access token and public media URL."],
     ["Cloud media hosting", data.public_media_configured, data.public_media_configured ? "Public media URL base is configured." : "Required for Instagram to fetch your video files."],
-    ["Publishing switch", data.publishing_enabled, data.publishing_enabled ? "Enabled. Check platform settings before release." : "Off by default; turn on only after credentials and review."]
+    ["Automatic publishing", data.auto_publish_enabled, data.auto_publish_enabled ? "Armed. It runs after both video files pass QA, when the global publishing switch and all platform credentials are ready." : "Set AUTO_PUBLISH=true to arm the configured platform list."],
+    ["Publishing switch", data.publishing_enabled, data.publishing_enabled ? "Enabled. Check platform settings before release." : "Off by default; turn on only after credentials and adult account-owner review."]
   ];
   $("#configuration").innerHTML = items.map(([name, ok, detail]) => `
     <div class="config-item"><b>${escapeHtml(name)}</b><small>${escapeHtml(detail)}</small>
@@ -123,7 +124,7 @@ function renderJobs(jobs) {
       try {
         message.textContent = "Checking files…";
         const report = await api(`/api/jobs/${card.dataset.job}/quality-check`, {method:"POST"});
-        message.textContent = report.passed ? "Both formats passed technical checks." :
+        message.textContent = report.passed ? (report.auto_publish ? `Both formats passed QA. Automatic publishing: ${report.auto_publish.state}.` : "Both formats passed technical checks.") :
           "Blocked: " + [...report.master.blockers, ...report.vertical.blockers].join(" ");
         await refresh();
       } catch (error) { message.textContent = error.message; }
