@@ -194,7 +194,7 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
         "made_for_kids": True,
         "synthetic_voice_disclosure": "Narration and character voices are AI-generated.",
         "audience_setting": "Made for Kids: review and set the correct audience designation in YouTube Studio.",
-        "vertical_edit_notes": "Open with the curiosity hook in the first 2 seconds; use large readable captions, quick visual changes, and a clear story payoff. Keep all important action inside the centre-safe area."
+        "vertical_edit_notes": "Format as a 9:16 vertical short for Instagram Reels and YouTube Shorts. Open with the curiosity hook in the first 2 seconds; use large readable captions, quick visual changes, and a clear story payoff. Keep all important action inside the centre-safe area."
     }
     markdown += [
         "## Short-form version (15–60 seconds)", "",
