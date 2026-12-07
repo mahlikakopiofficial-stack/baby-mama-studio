@@ -394,7 +394,7 @@ async def upload_character_reference(job_id: str, character_id: str = Form(...),
     if size < 1024:
         target.unlink(missing_ok=True)
         raise HTTPException(400, "Character reference is empty or too small.")
-    if target.read_bytes()[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+    if target.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
         target.unlink(missing_ok=True)
         raise HTTPException(400, "File does not contain a valid PNG header.")
     manifest_path = folder / "scene_generation_manifest.json"
