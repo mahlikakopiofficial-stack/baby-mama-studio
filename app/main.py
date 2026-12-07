@@ -67,13 +67,20 @@ def configuration():
     youtube_token = Path(os.getenv("YOUTUBE_TOKEN_PATH", "secrets/youtube-token.json"))
     instagram_fields = all(os.getenv(key, "").strip() for key in
                            ("META_GRAPH_VERSION", "INSTAGRAM_USER_ID", "INSTAGRAM_ACCESS_TOKEN"))
+    public_media = bool(os.getenv("PUBLIC_MEDIA_BASE_URL", "").strip())
+    platforms = [item.strip() for item in settings.auto_publish_platforms.split(",") if item.strip()]
+    missing_platforms = [item for item in platforms if not _platform_is_configured(item)]
     return {
         "youtube_client_present": youtube_client.is_file(),
         "youtube_token_present": youtube_token.is_file(),
         "youtube_configured": youtube_client.is_file() and youtube_token.is_file(),
         "instagram_configured": instagram_fields,
-        "public_media_configured": bool(os.getenv("PUBLIC_MEDIA_BASE_URL", "").strip()),
+        "public_media_configured": public_media,
         "publishing_enabled": settings.publishing_enabled,
+        "auto_publish_enabled": settings.auto_publish,
+        "auto_publish_platforms": platforms,
+        "automatic_publishing_ready": settings.auto_publish and settings.publishing_enabled and not missing_platforms,
+        "missing_platforms": missing_platforms,
         "video_generation_configured": False,
         "notes": ["An external AI video provider has not been connected in this build."]
     }
