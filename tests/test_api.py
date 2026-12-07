@@ -27,3 +27,13 @@ def test_publish_disabled_by_default(client):
     result = client.get("/api/configuration")
     assert result.status_code == 200
     assert result.json()["publishing_enabled"] is False
+
+
+def test_auto_publish_waits_for_global_enable_switch(client):
+    from app.config import settings
+    from app.main import _auto_publish
+    settings.auto_publish = True
+    settings.publishing_enabled = False
+    result = _auto_publish("not-a-real-job")
+    assert result["state"] == "blocked"
+    assert "no posts were sent" in result["reason"]
