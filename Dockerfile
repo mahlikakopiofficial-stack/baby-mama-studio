@@ -1,8 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /studio
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt requirements-publish.txt ./
+RUN pip install --no-cache-dir -r requirements-publish.txt
 COPY . .
 RUN mkdir -p /data /storage
 ENV DATABASE_PATH=/data/studio.sqlite STORAGE_DIR=/storage APP_ENV=development
