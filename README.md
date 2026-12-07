@@ -6,6 +6,7 @@
 - 100 episodes across 10 seasons, each with its own story premise, challenge, activity and resolution.
 - A permanent character bible and consistency prompt embedded into every generated scene.
 - Six-scene episode script, 240-second scene plan, dialogue/narration lines, visual prompts, 15–60 second short-form script and social copy.
+- Provider-neutral character and scene generation packs: one reference prompt per cast member, six separate scene prompt JSON files, continuity reference paths and a generation-status manifest. This preparation step makes no external provider calls and spends no credits.
 - Optional AI voice generation through the community-maintained `edge-tts` Python package, producing an MP3 voice track and SRT subtitles.
 - Dashboard controls to generate/listen to the voice track and download a production ZIP.
 - FFprobe technical checks for the 16:9 full episode and 9:16 Short/Reel.
