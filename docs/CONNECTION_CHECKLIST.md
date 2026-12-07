@@ -38,4 +38,4 @@ Use this checklist when configuring the studio. Keep public publishing disabled 
 - [ ] Both the full and vertical video pass quality checks.
 - [ ] Script, visuals, music and narration are reviewed.
 - [ ] No personal information or private family media is included.
-- [ ] Publishing switch is enabled only after explicit account-owner approval.
+- [ ] Set `AUTO_PUBLISH=true` to arm the chosen platform list.\n- [ ] Set `PUBLISHING_ENABLED=true` only after explicit adult account-owner approval.\n- [ ] Confirm the dashboard reports automatic publishing ready before enabling public release.
