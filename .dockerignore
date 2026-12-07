@@ -1,0 +1,17 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+secrets/
+data/*.sqlite*
+storage/**
+!storage/.gitkeep
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.mp4
+*.mov
+*.wav
+*.mp3
