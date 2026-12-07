@@ -47,6 +47,8 @@ def upload_video(path: str, title: str, description: str) -> dict:
             "selfDeclaredMadeForKids": True
         }
     }
+    if os.getenv("YOUTUBE_CONTAINS_SYNTHETIC_MEDIA", "false").lower() in {"1", "true", "yes"}:
+        body["status"]["containsSyntheticMedia"] = True
     media = MediaFileUpload(path, chunksize=-1, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None
