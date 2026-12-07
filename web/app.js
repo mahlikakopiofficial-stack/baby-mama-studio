@@ -59,7 +59,7 @@ function renderConfiguration(data) {
     ["YouTube", data.youtube_configured, data.youtube_configured ? "OAuth client file is present; token flow is completed on the server." : "Add OAuth client JSON and authorize a channel owner."],
     ["Instagram Reels", data.instagram_configured, data.instagram_configured ? "Required Meta environment fields are present." : "Add professional account ID, API version, access token and public media URL."],
     ["Cloud media hosting", data.public_media_configured, data.public_media_configured ? "Public media URL base is configured." : "Required for Instagram to fetch your video files."],
-    ["Automatic publishing", data.auto_publish_enabled, data.auto_publish_enabled ? "Armed. It runs after both video files pass QA, when the global publishing switch and all platform credentials are ready." : "Set AUTO_PUBLISH=true to arm the configured platform list."],
+    ["Automatic publishing", data.auto_publish_enabled, data.auto_publish_enabled ? "Armed. It runs after both video files pass QA, when the global publishing switch and all platform credentials are ready." : "Set AUTO_PUBLISH=true to arm the configured platform list."],\n    ["Automatic publishing readiness", data.automatic_publishing_ready, data.automatic_publishing_ready ? "All configured platforms are ready for automatic posting after QA." : `Waiting for: ${(data.missing_platforms || []).join(", ") || "the global publishing switch or AUTO_PUBLISH setting"}.`],
     ["Publishing switch", data.publishing_enabled, data.publishing_enabled ? "Enabled. Check platform settings before release." : "Off by default; turn on only after credentials and adult account-owner review."]
   ];
   $("#configuration").innerHTML = items.map(([name, ok, detail]) => `
