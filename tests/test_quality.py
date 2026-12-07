@@ -36,3 +36,19 @@ def test_valid_vertical_short_passes_duration_gate(tmp_path, monkeypatch):
         stdout = json.dumps(payload)
     monkeypatch.setattr(quality.subprocess, "run", lambda *a, **k: Result())
     assert inspect_video(str(video), "vertical")["passed"] is True
+
+
+def test_low_resolution_video_is_blocked(tmp_path, monkeypatch):
+    import app.quality as quality
+    video = tmp_path / "low-res.mp4"
+    video.write_bytes(b"x" * 2048)
+    monkeypatch.setattr(quality.shutil, "which", lambda _: "/usr/bin/ffprobe")
+    payload = {"streams": [{"codec_type": "video", "width": 640, "height": 360},
+                           {"codec_type": "audio"}],
+               "format": {"duration": "240"}}
+    class Result:
+        stdout = json.dumps(payload)
+    monkeypatch.setattr(quality.subprocess, "run", lambda *a, **k: Result())
+    report = inspect_video(str(video), "landscape")
+    assert report["passed"] is False
+    assert any("at least 720" in item for item in report["blockers"])
