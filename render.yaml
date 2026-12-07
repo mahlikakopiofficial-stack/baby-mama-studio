@@ -7,7 +7,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: APP_ENV
-        value: development
+        value: production
       - key: PUBLISHING_ENABLED
         value: "false"
       - key: DASHBOARD_API_KEY
