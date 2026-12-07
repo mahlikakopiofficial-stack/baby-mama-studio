@@ -11,7 +11,11 @@ from pathlib import Path
 
 
 def run(command):
-    subprocess.run(command, check=True)
+    try:
+        subprocess.run(command, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as exc:
+        detail = (exc.stderr or exc.stdout or str(exc)).strip()[-1600:]
+        raise RuntimeError(f"FFmpeg assembly failed: {detail}") from exc
 
 
 def _subtitle_filter(path: Path, font_size: int) -> str:
