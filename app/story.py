@@ -4,7 +4,8 @@ from app.catalog import load_characters
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENE_BEATS = [
-    "The setup", "The discovery", "The problem", "The plan", "The adventure", "The takeaway"
+    "The setup", "The discovery", "The challenge", "The plan",
+    "The big moment", "The reflection"
 ]
 SCENE_LENGTHS = [35, 40, 40, 45, 40, 40]
 
@@ -20,15 +21,39 @@ def _sentence(text: str) -> str:
     return text[0].upper() + text[1:]
 
 
+def _period(text: str) -> str:
+    return _sentence(text).rstrip(".!?") + "."
+
+
 def _lesson(outline: dict) -> str:
-    # Use this episode's own resolution instead of the catalogue's repeated
-    # season-level learning sentence.
-    return _sentence(outline["resolution"]).rstrip(".!") + "."
+    return _period(outline["resolution"])
 
 
-def _episode_hook(episode: dict) -> str:
-    # The catalogue's older hooks reused one generic phrase for every episode.
-    return f"What will Baby Mama and Baby Papa discover in {episode['title']}?"
+def _episode_hook(episode: dict, outline: dict) -> str:
+    # Build the hook from the episode's actual dilemma, not a recycled title slogan.
+    challenge = _sentence(outline["challenge"]).rstrip(".!?")
+    return f"{episode['title']}: {challenge[0].lower() + challenge[1:]} — what will the friends do?"
+
+
+def _dialogue(mama: str, papa: str, guest: str, outline: dict) -> list:
+    premise = _period(outline["premise"])
+    challenge = _period(outline["challenge"])
+    activity = _period(outline["activity"])
+    resolution = _period(outline["resolution"])
+    return [
+        ("opening", [(mama, f"Papa, come and see! {premise}"),
+                     (papa, "This is a brand-new adventure. Let's look around together.")]),
+        ("discovery", [(papa, f"Something needs our attention. {challenge}"),
+                       (mama, "Let's stop for a moment and work out what is happening.")]),
+        ("challenge", [(mama, "We have an idea, but we should make sure it works for everyone."),
+                       (papa, f"Let's remember the important part: {challenge}")]),
+        ("activity", [(mama, f"Here is what we can try. {activity}"),
+                      (papa, "One little step at a time. We can help each other as we go.")]),
+        ("resolution", [(papa, f"{guest}, look what happened! {resolution}"),
+                        (mama, "We did it by paying attention and trying our plan.")]),
+        ("reflection", [(mama, "Let's remember the special moment from this adventure."),
+                        (papa, f"And our story's lesson is simple: {resolution}")])
+    ]
 
 
 def build_story_pack(episode: dict, destination: Path) -> dict:
@@ -47,46 +72,33 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
     papa = names.get("baby_papa", "Baby Papa")
     guest = next((names[key] for key in cast_ids if key not in {"baby_mama", "baby_papa"}), "Teddy")
 
-    premise = _sentence(outline["premise"])
-    challenge = _sentence(outline["challenge"])
-    activity = _sentence(outline["activity"])
-    resolution = _sentence(outline["resolution"])
+    premise = _period(outline["premise"])
+    challenge = _period(outline["challenge"])
+    activity = _period(outline["activity"])
+    resolution = _period(outline["resolution"])
     lesson = _lesson(outline)
-    hook = _episode_hook(episode)
-
-    # Every scene is written from this episode's unique story seed. Character
-    # dialogue reacts to the actual event instead of repeating stock lines.
-    scenes_content = [
-        ("opening", premise,
-         f"Welcome! Today, {mama} and {papa} are getting ready for {episode['title']}. {premise}",
-         [(mama, f"Look, {papa}! {premise}"),
-          (papa, "Let's find out what happens when we try this together.")]),
-        ("discovery", challenge,
-         f"As the friends explore, they discover a little surprise: {challenge}",
-         [(papa, f"Oh! {challenge}"),
-          (mama, "That is not what I expected. Let's take a closer look.")]),
-        ("challenge", challenge,
-         f"The friends pause and think about how to handle the problem. {challenge}",
-         [(mama, "What could we do next?"),
-          (papa, "Let's choose an idea that helps everyone join in.")]),
-        ("activity", activity,
-         f"Here is their plan: {activity}",
-         [(mama, f"Let's try this: {activity}"),
-          (papa, "We can take our time and help one another.")]),
-        ("resolution", resolution,
-         f"Their idea brings a happy change. {resolution}",
-         [(papa, f"Look, {guest}! {resolution}"),
-          (mama, "We made it work by trying our idea together!")]),
-        ("reflection", lesson,
-         f"What a lovely adventure! {lesson}",
-         [(mama, "What was your favorite part of today's story?"),
-          (papa, f"Our little takeaway is this: {lesson}")])
-    ]
+    hook = _episode_hook(episode, outline)
+    beats = _dialogue(mama, papa, guest, outline)
 
     character_descriptions = "; ".join(
         f"{c['name']}: {c.get('appearance','')}; signature {c.get('signature','')}; outfit {c.get('outfit','')}"
         for c in characters
     )
+    scene_specs = [
+        ("opening", premise, f"Today, {mama} and {papa} begin a new adventure. {premise}",
+         beats[0][1]),
+        ("discovery", challenge, f"Then something unexpected happens. {challenge}",
+         beats[1][1]),
+        ("challenge", challenge, f"The friends pause, notice the details, and decide how to respond. {challenge}",
+         beats[2][1]),
+        ("activity", activity, f"They put their idea into action. {activity}",
+         beats[3][1]),
+        ("resolution", resolution, f"Now the friends can see what their teamwork has changed. {resolution}",
+         beats[4][1]),
+        ("reflection", lesson, f"Before the adventure ends, the friends remember what this moment taught them. {lesson}",
+         beats[5][1])
+    ]
+
     scenes, voice_lines = [], []
     markdown = [
         f"# {episode['title']}", "",
@@ -95,24 +107,26 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
         f"**Target runtime:** {episode.get('target_duration_seconds',240)} seconds  ",
         f"**Episode takeaway:** {lesson}", "",
         "## Full episode screenplay", "",
-        f"Narrator: Welcome to Baby Mama & Baby Papa! Today’s adventure is {episode['title']}.", ""
+        f"Narrator: Welcome to Baby Mama & Baby Papa! Today's one-of-a-kind adventure is {episode['title']}.", ""
     ]
     voice_lines.append({
         "speaker": "narrator",
-        "text": f"Welcome to Baby Mama and Baby Papa! Today’s adventure is {episode['title']}.",
+        "text": f"Welcome to Baby Mama and Baby Papa! Today's one-of-a-kind adventure is {episode['title']}.",
         "scene": 0
     })
 
     for number, ((key, action, narration, dialogue), duration) in enumerate(
-        zip(scenes_content, SCENE_LENGTHS), start=1
+        zip(scene_specs, SCENE_LENGTHS), start=1
     ):
         visual = (
-            f"Original polished 3D family animation, cinematic 16:9 composition, soft gentle studio lighting. "
-            f"Episode {episode['episode_id']}: {episode['title']}. Scene {number}: {action} "
-            f"Show the specific story action clearly; do not reuse a generic pose or scene from another episode. "
-            f"Use only these consistent fictional characters: {character_descriptions}. "
-            "Keep facial features, skin tone, hair, signature accessories, outfit colors and proportions consistent. "
-            "Warm expressions, safe child-friendly environment, no text, no logos, no recognizable copyrighted characters."
+            f"Create a new original 3D family-animation shot for episode {episode['episode_id']} "
+            f"'{episode['title']}', scene {number}. Show this exact story beat: {action} "
+            f"Depict a different camera composition and physical action that specifically illustrates this beat; "
+            f"do not reuse a previous episode's pose, background, prop arrangement, or storyboard image. "
+            f"Characters: {character_descriptions}. Keep their established faces, skin tones, hair, "
+            "signature accessories, outfit colors, and proportions consistent across the whole series. "
+            "Warm cinematic lighting, expressive but gentle acting, safe child-friendly setting, 16:9, "
+            "no text, no logos, and no recognizable copyrighted characters."
         )
         lines = [{"speaker": speaker, "text": text} for speaker, text in dialogue]
         scenes.append({
@@ -147,20 +161,19 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
 
     short_lines = [
         hook,
-        challenge,
-        activity,
-        resolution,
-        f"Today we learned: {lesson}"
+        f"The little problem: {challenge}",
+        f"The friends' idea: {activity}",
+        f"And the happy result: {resolution}",
+        f"Remember: {lesson}"
     ]
     social_copy = {
         "youtube_title": f"{episode['title']} | Baby Mama & Baby Papa",
         "youtube_description": (
-            f"Join Baby Mama and Baby Papa for {episode['title']}. "
-            f"{resolution} Episode takeaway: {lesson} An original gentle story for families."
+            f"In {episode['title']}, {premise} {challenge} {activity} "
+            f"{resolution} An original, gentle story for families."
         ),
         "instagram_caption": (
-            f"{hook} ✨\n\n{lesson} "
-            "Come explore another little adventure with Baby Mama & Baby Papa!"
+            f"{hook}\n\n{resolution} Come discover this story's special moment with Baby Mama & Baby Papa!"
         ),
         "hashtags": ["#BabyMamaAndBabyPapa", "#KidsStories", "#FamilyFriendly", "#LittleDiscoveries"],
         "made_for_kids": True,
@@ -170,8 +183,8 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
         "## Short-form version (15–60 seconds)", "",
         *[f"- {line}" for line in short_lines], "",
         "## Closing",
-        "Baby Mama: “Thanks for exploring with us!”",
-        "Baby Papa: “See you in our next little adventure!”", ""
+        f"{mama}: “Thanks for joining this adventure!”",
+        f"{papa}: “We'll see you in another brand-new story!”", ""
     ]
     assets = {
         "script.md": "\n".join(markdown),
