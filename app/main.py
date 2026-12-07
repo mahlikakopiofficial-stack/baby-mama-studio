@@ -128,6 +128,158 @@ def job_script(job_id: str):
     return FileResponse(job["story_path"], media_type="text/markdown", filename="episode-script.md")
 
 
+def _platform_is_configured(platform: str) -> bool:
+    if platform in {"youtube", "youtube_short"}:
+        client = Path(os.getenv("YOUTUBE_CLIENT_SECRETS", "secrets/youtube-client.json"))
+        token = Path(os.getenv("YOUTUBE_TOKEN_PATH", "secrets/youtube-token.json"))
+        return client.is_file() and token.is_file()
+    if platform == "instagram":
+        required = ("META_GRAPH_VERSION", "INSTAGRAM_USER_ID", "INSTAGRAM_ACCESS_TOKEN", "PUBLIC_MEDIA_BASE_URL")
+        return all(os.getenv(key, "").strip() for key in required)
+    return False
+
+
+def _publish_one(job_id: str, platform: str) -> dict:
+    job = get_job(job_id)
+    if not job:
+        return {"status": "blocked", "reason": "Job not found."}
+    if not settings.publishing_enabled:
+        return {"status": "blocked", "reason": "PUBLISHING_ENABLED is false."}
+    if platform not in {"youtube", "youtube_short", "instagram"}:
+        return {"status": "blocked", "reason": f"Unsupported platform: {platform}"}
+    if job["status"] not in {"ready", "published"} or not job["qc"].get("passed"):
+        return {"status": "blocked", "reason": "Both video formats must pass QA first."}
+    if not _platform_is_configured(platform):
+        return {"status": "waiting_for_credentials", "reason": f"{platform} credentials or media hosting are missing."}
+    if not reserve_publish(job_id, platform):
+        return {"status": "duplicate_blocked", "reason": "A previous publish attempt exists. Check the platform before retrying."}
+    path = job["master_path"] if platform == "youtube" else job["vertical_path"]
+    try:
+        if platform in {"youtube", "youtube_short"}:
+            from publishers.youtube import upload_video
+            title = job["episode_title"] + (" #Shorts" if platform == "youtube_short" else "")
+            result = upload_video(path, title, "Baby Mama & Baby Papa — a gentle original story.")
+            external_id = result["video_id"]
+        else:
+            from publishers.instagram import publish_reel
+            result = publish_reel(path, job["episode_title"] + " | Baby Mama & Baby Papa")
+            external_id = result["media_id"]
+        complete_publish(job_id, platform, external_id)
+        update_job(job_id, status="ready", stage=f"published_{platform}", error=None)
+        return {"status": "published", "result": result}
+    except Exception as exc:
+        update_job(job_id, status="ready", stage=f"publish_failed_{platform}", error=str(exc))
+        return {"status": "failed", "reason": str(exc)}
+
+
+def _auto_publish(job_id: str) -> dict:
+    if not settings.auto_publish:
+        return {"state": "not_armed"}
+    if not settings.publishing_enabled:
+        return {"state": "blocked", "reason": "PUBLISHING_ENABLED is false; no posts were sent."}
+    platforms = [item.strip() for item in settings.auto_publish_platforms.split(",") if item.strip()]
+    missing = [item for item in platforms if not _platform_is_configured(item)]
+    if missing:
+        return {"state": "waiting_for_configuration", "missing": missing}
+    results = {platform: _publish_one(job_id, platform) for platform in platforms}
+    all_done = all(item.get("status") == "published" for item in results.values())
+    return {"state": "published" if all_done else "partial_or_blocked", "results": results}
+
+
+def _run_quality_check(job_id: str) -> dict:
+    job = get_job(job_id)
+    if not job:
+        raise HTTPException(404, "Job not found.")
+    if not job.get("master_path") or not job.get("vertical_path"):
+        raise HTTPException(400, "Upload both full episode and vertical version first.")
+    report = {
+        "master": inspect_video(job["master_path"], "landscape"),
+        "vertical": inspect_video(job["vertical_path"], "vertical")
+    }
+    report["passed"] = report["master"]["passed"] and report["vertical"]["passed"]
+    update_job(job_id, qc=report, status="ready" if report["passed"] else "review_required",
+               stage="quality_passed" if report["passed"] else "quality_blocked")
+    if report["passed"]:
+        report["auto_publish"] = _auto_publish(job_id)
+    return report
+
+
+def _platform_is_configured(platform: str) -> bool:
+    if platform in {"youtube", "youtube_short"}:
+        client = Path(os.getenv("YOUTUBE_CLIENT_SECRETS", "secrets/youtube-client.json"))
+        token = Path(os.getenv("YOUTUBE_TOKEN_PATH", "secrets/youtube-token.json"))
+        return client.is_file() and token.is_file()
+    if platform == "instagram":
+        required = ("META_GRAPH_VERSION", "INSTAGRAM_USER_ID", "INSTAGRAM_ACCESS_TOKEN", "PUBLIC_MEDIA_BASE_URL")
+        return all(os.getenv(key, "").strip() for key in required)
+    return False
+
+
+def _publish_one(job_id: str, platform: str) -> dict:
+    job = get_job(job_id)
+    if not job:
+        return {"status": "blocked", "reason": "Job not found."}
+    if not settings.publishing_enabled:
+        return {"status": "blocked", "reason": "PUBLISHING_ENABLED is false."}
+    if platform not in {"youtube", "youtube_short", "instagram"}:
+        return {"status": "blocked", "reason": f"Unsupported platform: {platform}"}
+    if job["status"] not in {"ready", "published"} or not job["qc"].get("passed"):
+        return {"status": "blocked", "reason": "Both video formats must pass QA first."}
+    if not _platform_is_configured(platform):
+        return {"status": "waiting_for_credentials", "reason": f"{platform} credentials or media hosting are missing."}
+    if not reserve_publish(job_id, platform):
+        return {"status": "duplicate_blocked", "reason": "A previous publish attempt exists. Check the platform before retrying."}
+    path = job["master_path"] if platform == "youtube" else job["vertical_path"]
+    try:
+        if platform in {"youtube", "youtube_short"}:
+            from publishers.youtube import upload_video
+            title = job["episode_title"] + (" #Shorts" if platform == "youtube_short" else "")
+            result = upload_video(path, title, "Baby Mama & Baby Papa — a gentle original story.")
+            external_id = result["video_id"]
+        else:
+            from publishers.instagram import publish_reel
+            result = publish_reel(path, job["episode_title"] + " | Baby Mama & Baby Papa")
+            external_id = result["media_id"]
+        complete_publish(job_id, platform, external_id)
+        update_job(job_id, status="ready", stage=f"published_{platform}", error=None)
+        return {"status": "published", "result": result}
+    except Exception as exc:
+        update_job(job_id, status="ready", stage=f"publish_failed_{platform}", error=str(exc))
+        return {"status": "failed", "reason": str(exc)}
+
+
+def _auto_publish(job_id: str) -> dict:
+    if not settings.auto_publish:
+        return {"state": "not_armed"}
+    if not settings.publishing_enabled:
+        return {"state": "blocked", "reason": "PUBLISHING_ENABLED is false; no posts were sent."}
+    platforms = [item.strip() for item in settings.auto_publish_platforms.split(",") if item.strip()]
+    missing = [item for item in platforms if not _platform_is_configured(item)]
+    if missing:
+        return {"state": "waiting_for_configuration", "missing": missing}
+    results = {platform: _publish_one(job_id, platform) for platform in platforms}
+    all_done = all(item.get("status") == "published" for item in results.values())
+    return {"state": "published" if all_done else "partial_or_blocked", "results": results}
+
+
+def _run_quality_check(job_id: str) -> dict:
+    job = get_job(job_id)
+    if not job:
+        raise HTTPException(404, "Job not found.")
+    if not job.get("master_path") or not job.get("vertical_path"):
+        raise HTTPException(400, "Upload both full episode and vertical version first.")
+    report = {
+        "master": inspect_video(job["master_path"], "landscape"),
+        "vertical": inspect_video(job["vertical_path"], "vertical")
+    }
+    report["passed"] = report["master"]["passed"] and report["vertical"]["passed"]
+    update_job(job_id, qc=report, status="ready" if report["passed"] else "review_required",
+               stage="quality_passed" if report["passed"] else "quality_blocked")
+    if report["passed"]:
+        report["auto_publish"] = _auto_publish(job_id)
+    return report
+
+
 @app.post("/api/jobs/{job_id}/assets", dependencies=[Depends(require_dashboard_key)])
 async def upload_asset(job_id: str, asset_type: str = Form(...), file: UploadFile = File(...)):
     job = get_job(job_id)
@@ -154,56 +306,31 @@ async def upload_asset(job_id: str, asset_type: str = Form(...), file: UploadFil
         raise HTTPException(400, "Uploaded file is empty.")
     field = "master_path" if asset_type == "master_video" else "vertical_path"
     update_job(job_id, **{field: str(path)}, status="review_required", stage="asset_uploaded")
-    return {"asset_type": asset_type, "bytes": size, "status": "uploaded"}
+    latest = get_job(job_id)
+    automatic_check = None
+    if latest.get("master_path") and latest.get("vertical_path"):
+        automatic_check = _run_quality_check(job_id)
+    return {"asset_type": asset_type, "bytes": size, "status": "uploaded",
+            "quality_check": automatic_check}
 
 
 @app.post("/api/jobs/{job_id}/quality-check", dependencies=[Depends(require_dashboard_key)])
 def quality_check(job_id: str):
-    job = get_job(job_id)
-    if not job:
-        raise HTTPException(404, "Job not found.")
-    if not job.get("master_path") or not job.get("vertical_path"):
-        raise HTTPException(400, "Upload both full episode and vertical version first.")
-    report = {
-        "master": inspect_video(job["master_path"], "landscape"),
-        "vertical": inspect_video(job["vertical_path"], "vertical")
-    }
-    report["passed"] = report["master"]["passed"] and report["vertical"]["passed"]
-    update_job(job_id, qc=report, status="ready" if report["passed"] else "review_required",
-               stage="quality_passed" if report["passed"] else "quality_blocked")
-    return report
+    return _run_quality_check(job_id)
 
 
 @app.post("/api/jobs/{job_id}/publish/{platform}", dependencies=[Depends(require_dashboard_key)])
 def publish(job_id: str, platform: str):
-    job = get_job(job_id)
-    if not job:
-        raise HTTPException(404, "Job not found.")
-    if not settings.publishing_enabled:
-        raise HTTPException(403, "Publishing disabled. Configure credentials and explicitly enable it.")
-    if job["status"] not in {"ready", "published"} or not job["qc"].get("passed"):
-        raise HTTPException(409, "Job must pass both media checks before publishing.")
-    if platform not in {"youtube", "youtube_short", "instagram"}:
-        raise HTTPException(400, "Unsupported platform.")
-    path = job["master_path"] if platform == "youtube" else job["vertical_path"]
-    if not reserve_publish(job_id, platform):
-        raise HTTPException(409, "A publish attempt already exists. Check the platform before retrying.")
-    try:
-        if platform in {"youtube", "youtube_short"}:
-            from publishers.youtube import upload_video
-            title = job["episode_title"] + (" #Shorts" if platform == "youtube_short" else "")
-            result = upload_video(path, title, "Baby Mama & Baby Papa — a gentle original story.")
-            external_id = result["video_id"]
-        else:
-            from publishers.instagram import publish_reel
-            result = publish_reel(path, job["episode_title"] + " | Baby Mama & Baby Papa")
-            external_id = result["media_id"]
-        complete_publish(job_id, platform, external_id)
-        update_job(job_id, status="ready", stage=f"published_{platform}")
-        return result
-    except Exception as exc:
-        update_job(job_id, status="ready", stage="publish_failed", error=str(exc))
-        raise HTTPException(502, f"Publishing failed: {exc}")
+    result = _publish_one(job_id, platform)
+    if result["status"] == "blocked":
+        raise HTTPException(403, result["reason"])
+    if result["status"] == "waiting_for_credentials":
+        raise HTTPException(409, result["reason"])
+    if result["status"] == "duplicate_blocked":
+        raise HTTPException(409, result["reason"])
+    if result["status"] == "failed":
+        raise HTTPException(502, result["reason"])
+    return result
 
 
 app.mount("/static", StaticFiles(directory=str(WEB)), name="static")
