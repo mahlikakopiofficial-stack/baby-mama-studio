@@ -146,7 +146,19 @@ function renderJobs(jobs) {
         await refresh();
       } catch (error) { message.textContent = error.message; }
     }));
-    card.querySelectorAll("[data-character-upload]").forEach(input => input.addEventListener("change", async () => {\n      if (!input.files || !input.files[0]) return;\n      const message = card.querySelector(".job-message");\n      const data = new FormData();\n      data.append("character_id", input.dataset.characterUpload);\n      data.append("file", input.files[0]);\n      try {\n        message.textContent = `Uploading ${input.dataset.characterUpload} character reference…`;\n        const result = await api(`/api/jobs/${card.dataset.job}/character-reference`, {method:"POST", body:data});\n        message.textContent = `Character reference saved: ${result.character_id}.`;\n      } catch (error) { message.textContent = error.message; }\n    }));\n    card.querySelector("[data-assemble]").addEventListener("click", async () => {
+    card.querySelectorAll("[data-character-upload]").forEach(input => input.addEventListener("change", async () => {
+      if (!input.files || !input.files[0]) return;
+      const message = card.querySelector(".job-message");
+      const data = new FormData();
+      data.append("character_id", input.dataset.characterUpload);
+      data.append("file", input.files[0]);
+      try {
+        message.textContent = `Uploading ${input.dataset.characterUpload} character reference…`;
+        const result = await api(`/api/jobs/${card.dataset.job}/character-reference`, {method:"POST", body:data});
+        message.textContent = `Character reference saved: ${result.character_id}.`;
+      } catch (error) { message.textContent = error.message; }
+    }));
+    card.querySelector("[data-assemble]").addEventListener("click", async () => {
       const message = card.querySelector(".job-message");
       try {
         message.textContent = "Assembling six scenes, full narration and separate vertical Short…";
