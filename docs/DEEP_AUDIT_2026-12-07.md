@@ -1,45 +1,45 @@
-# Deep project audit — 2026-12-07
+# Deep project audit — 2026-12-07 (updated)
 
-## Verification performed
+## Latest verification
 
-- GitHub Actions CI run: [47877175508](https://github.com/mahlikakopiofficial-stack/baby-mama-studio/actions/runs/47877175508) — passed.
+- GitHub Actions run [47881033567](https://github.com/mahlikakopiofficial-stack/baby-mama-studio/actions/runs/47881033567): **success**.
 - Python compile check: passed.
-- Episode catalogue validation: passed — 100 episodes, 7+ characters, 100 episode-specific story outlines.
-- Pytest: passed — 16 tests.
-- Earlier failing pre-production test was traced to `folder.relative_to(ROOT)` rejecting a test output directory outside the repository. The preparation script now safely records an absolute path for external/custom output directories and a repository-relative path for normal outputs.
+- Catalogue validation: passed — 100 episodes, 7+ characters, 100 episode-specific story outlines.
+- Pytest: **21 passed**, one dependency deprecation warning.
+- Earlier failures were investigated from GitHub Actions logs and fixed before the latest successful run.
 
-## Implemented and verified in the repository
+## Implemented in the repository
 
-- 100-episode catalogue and story seed data.
-- Story/script pack generation, six-scene shotlists and scene prompts.
-- Character bible and a combined SVG character reference sheet.
-- Provider-neutral scene/character prompt manifests.
-- Optional Edge TTS voice track and SRT subtitle generation.
-- FFmpeg assembly script and FFprobe-based technical video checks.
-- Local dashboard, API, worker and job queue.
-- YouTube and Instagram publishing adapters, disabled by default.
-- Catalogue, API, story, worker, scene, quality and assembly tests.
+- 100-episode catalogue with individual story seeds, six-scene scripts, shotlists, prompts and social copy.
+- Character bible and combined SVG reference sheet.
+- Per-episode character prompt manifests and individual PNG reference upload controls for all seven cast members.
+- Six scene MP4 upload controls; uploads update the scene-generation manifest and scene prompt status.
+- Optional Edge TTS generation creates separate full-episode and short-form narration tracks, each with its own SRT timing.
+- FFmpeg assembly creates a captioned 16:9 episode and a distinct six-beat 9:16 Short from the six scene clips, with its own short narration and captions.
+- Dashboard one-click assembly action and secure downloads for both rendered outputs.
+- FFprobe QA requires landscape output to be 16:9 and 180–300 seconds, and vertical output to be 9:16 and 15–60 seconds. Invalid duration or aspect ratio blocks release.
+- Local dashboard, API, worker, SQLite job queue, Windows setup helper and production-pack download.
+- YouTube and Instagram adapters remain disabled by default with duplicate-publish protection.
 
-## Remaining blockers before a publishable pilot
+## Still requires external media or account-owner action
 
-1. **Animated scene generation is not integrated.** The repository prepares prompts/manifests but does not call a video provider or create MP4 scene clips.
-2. **Per-character reference images are not yet generated.** The combined SVG exists, but the individual PNG paths referenced by per-character manifests are planned outputs and currently marked missing.
-3. **Narration has not been generated and listened to on the target Windows PC.** Edge TTS is an online service; install optional dependencies, verify connectivity, pronunciation, timing and the SRT before production.
-4. **Assembly needs real input clips.** The FFmpeg script requires six scene MP4s plus voiceover. Its vertical output is currently cropped from the landscape master; review framing carefully and ideally generate/reframe a separate vertical edit so important action is not cut off.
-5. **Subtitles are exported as SRT but are not burned into the MP4 by the current assembly script.** Add/verify caption styling and safe-area placement before public release.
-6. **No complete pilot has passed human creative review.** Check character consistency, scene-to-scene continuity, story uniqueness, audio mix, pacing, captions, thumbnail and mobile readability.
-7. **Publishing is not connected or verified.** YouTube OAuth files and Meta/Instagram credentials are not configured. Instagram also requires an externally reachable HTTPS media URL. Keep private/unlisted tests first.
-8. **Cloud production hosting is not deployed.** The current setup is local-first; production requires persistent database/media storage, HTTPS, secrets management, backups and monitoring.
-9. **Audience and disclosure review remains necessary.** Confirm YouTube's Made for Kids designation and applicable synthetic-media disclosures for each upload. An adult account owner must handle account authorization and approve any paid services or public publishing.
+1. **Actual character art:** individual PNG references must still be generated using an image-generation tool and uploaded to the episode. The repository contains prompts and upload wiring, not finished realistic character images.
+2. **Actual animation:** six real scene MP4s must be generated using a selected video-generation service and uploaded. Local FFmpeg assembles footage; it does not create animation.
+3. **Voice review:** Edge TTS tracks have not been listened to on the target Windows PC. Check pronunciation, timing, emotional delivery and captions before accepting the pilot.
+4. **Creative quality:** the separate vertical cut uses seven seconds from each of six scene clips. It is technically assembled, but pacing, crop, story comprehension and the payoff need human review. Music and sound effects are not automatically added.
+5. **Pilot review:** no completed MP4 pilot has yet passed human review for visual continuity, story quality, audio mix, captions, thumbnail and mobile readability.
+6. **Publishing setup:** YouTube OAuth and Meta/Instagram credentials are not connected or tested. Instagram media hosting must also be configured if that platform is used.
+7. **Hosting:** the current system is local-first. Cloud operation would require persistent storage, HTTPS, secrets management, backups and monitoring.
+8. **Release decisions:** audience designation and synthetic-media disclosures must be reviewed for each upload. An authorized adult account owner must handle platform authorization, paid services and any public release.
 
-## Safe defaults confirmed
+## Safe defaults
 
-- Provider calls during catalogue preparation: 0.
-- Paid generation: disabled.
-- Publishing: disabled.
-- Automatic publishing: disabled.
-- YouTube upload privacy default: private.
+- Catalogue and prompt preparation make no provider calls and spend no credits.
+- Paid generation is not enabled.
+- Publishing and automatic publishing remain disabled.
+- YouTube privacy defaults to private.
+- Technical QA blocks out-of-spec video durations and aspect ratios.
 
-## Recommended release gate
+## Release decision
 
-Do not generate a large batch or enable publishing yet. Complete one pilot episode end-to-end: generate approved character references, generate six distinct clips, create/review narration, assemble 16:9 and a separately reviewed 9:16 cut, add readable captions, run FFprobe QA, and have the account owner review private test uploads. Only after that should the workflow be scaled to the remaining episodes.
+The **local software workflow is implemented and CI-verified**, but the series is **not yet production-complete** because generated character images, animated scene footage, a human-reviewed pilot and authorized publishing setup do not exist yet. Do not mass-produce the 100 episodes or enable public publishing until one pilot has passed the complete review.
