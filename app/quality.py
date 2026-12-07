@@ -31,12 +31,14 @@ def inspect_video(path: str, orientation: str) -> dict:
             if width <= height or abs(ratio - 16 / 9) > 0.08:
                 blockers.append("Full episode must be close to 16:9 landscape.")
             if not 180 <= duration <= 300:
-                warnings.append("Full episode is outside the 3–5 minute target.")
+                blockers.append("Full episode must be 3–5 minutes (180–300 seconds).")
         elif orientation == "vertical":
             if height <= width or abs(ratio - 9 / 16) > 0.08:
                 blockers.append("Short/Reel must be close to 9:16 vertical.")
             if not 15 <= duration <= 60:
-                warnings.append("Vertical cut is outside the 15–60 second target.")
+                blockers.append("Short/Reel must be 15–60 seconds.")
+        else:
+            blockers.append("Orientation must be 'landscape' or 'vertical'.")
         if min(width, height) < 720:
             warnings.append("Resolution is below 720 pixels on the short side.")
         if not audio:
