@@ -64,10 +64,13 @@ def dashboard():
 @app.get("/api/configuration", dependencies=[Depends(require_dashboard_key)])
 def configuration():
     youtube_client = Path(os.getenv("YOUTUBE_CLIENT_SECRETS", "secrets/youtube-client.json"))
+    youtube_token = Path(os.getenv("YOUTUBE_TOKEN_PATH", "secrets/youtube-token.json"))
     instagram_fields = all(os.getenv(key, "").strip() for key in
                            ("META_GRAPH_VERSION", "INSTAGRAM_USER_ID", "INSTAGRAM_ACCESS_TOKEN"))
     return {
-        "youtube_configured": youtube_client.is_file(),
+        "youtube_client_present": youtube_client.is_file(),
+        "youtube_token_present": youtube_token.is_file(),
+        "youtube_configured": youtube_client.is_file() and youtube_token.is_file(),
         "instagram_configured": instagram_fields,
         "public_media_configured": bool(os.getenv("PUBLIC_MEDIA_BASE_URL", "").strip()),
         "publishing_enabled": settings.publishing_enabled,
@@ -178,7 +181,7 @@ def publish(job_id: str, platform: str):
         raise HTTPException(404, "Job not found.")
     if not settings.publishing_enabled:
         raise HTTPException(403, "Publishing disabled. Configure credentials and explicitly enable it.")
-    if job["status"] != "ready" or not job["qc"].get("passed"):
+    if job["status"] not in {"ready", "published"} or not job["qc"].get("passed"):
         raise HTTPException(409, "Job must pass both media checks before publishing.")
     if platform not in {"youtube", "youtube_short", "instagram"}:
         raise HTTPException(400, "Unsupported platform.")
@@ -196,7 +199,7 @@ def publish(job_id: str, platform: str):
             result = publish_reel(path, job["episode_title"] + " | Baby Mama & Baby Papa")
             external_id = result["media_id"]
         complete_publish(job_id, platform, external_id)
-        update_job(job_id, status="published", stage=f"published_{platform}")
+        update_job(job_id, status="ready", stage=f"published_{platform}")
         return result
     except Exception as exc:
         update_job(job_id, status="ready", stage="publish_failed", error=str(exc))
