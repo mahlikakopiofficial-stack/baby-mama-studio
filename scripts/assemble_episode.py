@@ -73,6 +73,7 @@ def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
         master_command += [
             "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
             "-shortest", "-movflags", "+faststart", str(master)
         ]
         run(master_command)
@@ -103,6 +104,7 @@ def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
         "-map", video_map, "-map", "6:a:0",
         "-c:v", "libx264", "-preset", "medium", "-crf", "21",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
         "-shortest", "-movflags", "+faststart", str(vertical)
     ]
     run(short_command)
