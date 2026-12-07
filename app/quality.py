@@ -40,7 +40,7 @@ def inspect_video(path: str, orientation: str) -> dict:
         else:
             blockers.append("Orientation must be 'landscape' or 'vertical'.")
         if min(width, height) < 720:
-            warnings.append("Resolution is below 720 pixels on the short side.")
+            blockers.append("Resolution must be at least 720 pixels on the short side.")
         if not audio:
             blockers.append("Audio track is required for release.")
         return {
