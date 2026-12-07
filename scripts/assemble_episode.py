@@ -1,9 +1,6 @@
-"""Assemble generated scene clips into captioned landscape and vertical videos.
+"""Assemble six generated scenes into a captioned episode and a real short-form cut.
 
-Run from the repository root:
-  python scripts/assemble_episode.py storage/preproduction/BM-001
-Requires FFmpeg, a reviewed voiceover.mp3, and scene clips listed in the manifest.
-Subtitles are burned in when subtitles.srt exists.
+Requires six scene MP4s, voiceover.mp3, short_voiceover.mp3, FFmpeg and SRT files.
 """
 import argparse
 import json
@@ -18,7 +15,6 @@ def run(command):
 
 
 def _subtitle_filter(path: Path, font_size: int) -> str:
-    """Build an FFmpeg subtitles filter with Windows/POSIX path escaping."""
     value = path.resolve().as_posix()
     value = (value.replace("\\", "\\\\").replace(":", "\\:")
              .replace("'", "\\'").replace(",", "\\,")
@@ -34,8 +30,8 @@ def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
         raise FileNotFoundError(f"Missing {manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     scenes = sorted(manifest.get("scenes", []), key=lambda item: int(item["scene"]))
-    if not scenes:
-        raise ValueError("Manifest contains no scenes.")
+    if len(scenes) != 6:
+        raise ValueError("Exactly six scene clips are required for a complete episode.")
     clips = []
     for scene in scenes:
         clip = folder / scene["output_asset"]
@@ -43,8 +39,11 @@ def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
             raise FileNotFoundError(f"Scene clip missing or empty: {clip}")
         clips.append(clip)
     voice = folder / "voiceover.mp3"
+    short_voice = folder / "short_voiceover.mp3"
     if not voice.is_file():
         raise FileNotFoundError("Generate/review voiceover.mp3 before assembly.")
+    if not short_voice.is_file():
+        raise FileNotFoundError("Generate/review short_voiceover.mp3 before assembly.")
     if not shutil.which(ffmpeg):
         raise RuntimeError(f"FFmpeg executable not found: {ffmpeg}")
 
@@ -52,12 +51,14 @@ def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
     output.mkdir(exist_ok=True)
     episode_id = manifest["episode_id"]
     master = output / f"{episode_id}-master-16x9.mp4"
-    vertical = output / f"{episode_id}-vertical-9x16.mp4"
+    vertical = output / f"{episode_id}-short-9x16.mp4"
     subtitles = folder / "subtitles.srt"
+    short_subtitles = folder / "short_subtitles.srt"
+
     with tempfile.TemporaryDirectory(prefix="baby-mama-") as temp:
         concat = Path(temp) / "clips.txt"
         concat.write_text("".join(
-            "file '" + str(path).replace("'", "'\\''") + "'\\n" for path in clips
+            "file '" + str(path).replace("'", "'\\''") + "'\n" for path in clips
         ), encoding="utf-8")
         master_command = [
             ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
@@ -72,30 +73,46 @@ def assemble(folder: Path, ffmpeg: str = "ffmpeg") -> dict:
         ]
         run(master_command)
 
-    vertical_filter = (
-        "scale=1080:1920:force_original_aspect_ratio=increase,"
-        "crop=1080:1920"
-    )
-    if subtitles.is_file():
-        vertical_filter += "," + _subtitle_filter(subtitles, 38)
-    run([
-        ffmpeg, "-y", "-i", str(master), "-vf", vertical_filter,
+    # A short is built from the story's six beats, not by cropping the entire episode.
+    # Seven seconds from each scene gives a ~42-second visual arc with its own voice track.
+    filters = []
+    labels = []
+    for index in range(6):
+        label = f"v{index}"
+        filters.append(
+            f"[{index}:v]trim=duration=7,setpts=PTS-STARTPTS,"
+            "scale=1080:1920:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920,setsar=1[{label}]"
+        )
+        labels.append(f"[{label}]")
+    filters.append("".join(labels) + "concat=n=6:v=1:a=0[vout]")
+    if short_subtitles.is_file():
+        filters.append(f"[vout]{_subtitle_filter(short_subtitles, 38)}[vfinal]")
+        video_map = "[vfinal]"
+    else:
+        video_map = "[vout]"
+    short_command = [ffmpeg, "-y"]
+    for clip in clips:
+        short_command += ["-i", str(clip)]
+    short_command += [
+        "-i", str(short_voice), "-filter_complex", ";".join(filters),
+        "-map", video_map, "-map", "6:a:0",
         "-c:v", "libx264", "-preset", "medium", "-crf", "21",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-        "-movflags", "+faststart", str(vertical)
-    ])
+        "-shortest", "-movflags", "+faststart", str(vertical)
+    ]
+    run(short_command)
+
     return {
         "episode_id": episode_id,
         "master_video": str(master.relative_to(folder)),
         "vertical_video": str(vertical.relative_to(folder)),
-        "subtitles": str(subtitles.relative_to(folder)) if subtitles.is_file() else None,
         "subtitles_burned_in": subtitles.is_file(),
+        "short_subtitles_burned_in": short_subtitles.is_file(),
         "scene_count": len(clips),
+        "short_visual_seconds": 42,
         "publishing_performed": False,
-        "note": (
-            "Vertical export is a full-episode 9:16 reframing, not a 15–60 second Short. "
-            "Review framing, captions, audio and duration with the dashboard QA before release."
-        )
+        "note": "The vertical output is a separate six-beat short-form edit with its own narration and captions. Review pacing, crop, captions and audio before release."
     }
 
 
