@@ -25,3 +25,24 @@ def test_story_pack_contains_script_shots_voice_lines_and_social_copy(tmp_path):
     assert episodes[1]["title"] in second_script
     assert first_script != second_script
     assert "Where Is Teddy?" not in first_script
+
+
+def test_all_100_generated_episodes_have_distinct_scripts_hooks_and_scene_actions(tmp_path):
+    episodes = load_episodes()
+    scripts, hooks, scene_action_sets = set(), set(), set()
+    for episode in episodes:
+        folder = tmp_path / episode["episode_id"]
+        build_story_pack(episode, folder)
+        script = (folder / "script.md").read_text(encoding="utf-8")
+        short_script = (folder / "short_script.txt").read_text(encoding="utf-8")
+        import json
+        shots = json.loads((folder / "shotlist.json").read_text(encoding="utf-8"))
+        scripts.add(script)
+        hooks.add(short_script.splitlines()[0])
+        scene_action_sets.add(tuple(scene["action"] for scene in shots))
+        assert len(shots) == 6
+        assert all(episode["title"] in scene["visual_prompt"] for scene in shots)
+        assert all(scene["action"] in scene["visual_prompt"] for scene in shots)
+    assert len(scripts) == 100
+    assert len(hooks) == 100
+    assert len(scene_action_sets) == 100
