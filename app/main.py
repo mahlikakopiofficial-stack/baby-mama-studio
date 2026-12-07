@@ -323,7 +323,34 @@ async def upload_asset(job_id: str, asset_type: str = Form(...), file: UploadFil
     if size < 1024:
         path.unlink(missing_ok=True)
         raise HTTPException(400, "Uploaded file is empty.")
-    if asset_type in {"master_video", "vertical_video"}:
+    if asset_type.startswith("scene_"):
+        if not job.get("story_path"):
+            path.unlink(missing_ok=True)
+            raise HTTPException(409, "Create the story pack before uploading scene clips.")
+        episode_folder = Path(job["story_path"]).resolve().parent
+        manifest_path = episode_folder / "scene_generation_manifest.json"
+        if not manifest_path.is_file():
+            path.unlink(missing_ok=True)
+            raise HTTPException(409, "Scene generation manifest is missing.")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        scene_number = int(asset_type[-2:])
+        for scene in manifest.get("scenes", []):
+            if int(scene.get("scene", 0)) == scene_number:
+                scene["generation_status"] = "uploaded"
+                scene["provider"] = "uploaded_by_user"
+        for output in manifest.get("required_outputs", []):
+            if output.get("path") == destinations[asset_type]:
+                output["status"] = "uploaded"
+        manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+        prompt_path = episode_folder / "scene_prompts" / f"scene-{scene_number:02}.json"
+        if prompt_path.is_file():
+            prompt = json.loads(prompt_path.read_text(encoding="utf-8"))
+            prompt["generation_status"] = "uploaded"
+            prompt["provider"] = "uploaded_by_user"
+            prompt_path.write_text(json.dumps(prompt, indent=2, ensure_ascii=False), encoding="utf-8")
+        update_job(job_id, status="review_required", stage=f"{asset_type}_uploaded")
+        automatic_check = None
+    elif asset_type in {"master_video", "vertical_video"}:
         field = "master_path" if asset_type == "master_video" else "vertical_path"
         update_job(job_id, **{field: str(path)}, status="review_required", stage="asset_uploaded")
         latest = get_job(job_id)
@@ -367,6 +394,9 @@ async def upload_character_reference(job_id: str, character_id: str = Form(...),
     if size < 1024:
         target.unlink(missing_ok=True)
         raise HTTPException(400, "Character reference is empty or too small.")
+    if target.read_bytes()[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+        target.unlink(missing_ok=True)
+        raise HTTPException(400, "File does not contain a valid PNG header.")
     manifest_path = folder / "scene_generation_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     relative = target.relative_to(folder).as_posix()
