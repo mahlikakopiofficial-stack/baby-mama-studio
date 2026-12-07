@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: baby-mama-studio-preview
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: development
+      - key: PUBLISHING_ENABLED
+        value: "false"
+      - key: DASHBOARD_API_KEY
+        sync: false
+      - key: DATABASE_PATH
+        value: /tmp/studio.sqlite
+      - key: STORAGE_DIR
+        value: /tmp/storage
