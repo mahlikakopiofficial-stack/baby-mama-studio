@@ -15,6 +15,8 @@ class Settings:
     storage_dir: Path = Path(os.getenv("STORAGE_DIR", "storage"))
     dashboard_api_key: str = os.getenv("DASHBOARD_API_KEY", "")
     publishing_enabled: bool = env_bool("PUBLISHING_ENABLED", False)
+    auto_publish: bool = env_bool("AUTO_PUBLISH", False)
+    auto_publish_platforms: str = os.getenv("AUTO_PUBLISH_PLATFORMS", "youtube,youtube_short,instagram")
     batch_max_size: int = int(os.getenv("BATCH_MAX_SIZE", "10"))
     worker_poll_seconds: float = float(os.getenv("WORKER_POLL_SECONDS", "3"))
     ffprobe_bin: str = os.getenv("FFPROBE_BIN", "ffprobe")
