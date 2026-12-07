@@ -47,9 +47,14 @@ def prepare_all() -> dict:
                 errors.append(f"{eid}: unsafe provider/spend defaults")
             if len(manifest.get("scenes", [])) != 6:
                 errors.append(f"{eid}: manifest must contain six scenes")
+            try:
+                folder_label = str(folder.resolve().relative_to(ROOT.resolve()))
+            except ValueError:
+                # Tests and custom callers may intentionally prepare packs outside the repo.
+                folder_label = str(folder.resolve())
             prepared.append({
                 "episode_id": eid, "title": episode["title"],
-                "folder": str(folder.relative_to(ROOT)),
+                "folder": folder_label,
                 "scene_prompts": len(scene_files),
                 "character_prompts": len(character_files),
                 "planned_runtime_seconds": result["planned_runtime_seconds"],
