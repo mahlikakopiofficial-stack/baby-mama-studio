@@ -47,7 +47,10 @@ def seed_catalogue(episodes: list[dict]) -> None:
     with closing(connect()) as db, db:
         for ep in episodes:
             db.execute(
-                "INSERT OR IGNORE INTO episodes VALUES(?,?,?,?,?,?)",
+                """INSERT INTO episodes VALUES(?,?,?,?,?,?)
+                   ON CONFLICT(episode_id) DO UPDATE SET
+                     season=excluded.season, title=excluded.title, summary=excluded.summary,
+                     learning_moment=excluded.learning_moment, short_hook=excluded.short_hook""",
                 (ep["episode_id"], ep["season"], ep["title"], ep["summary"],
                  ep["learning_moment"], ep["short_hook"])
             )
