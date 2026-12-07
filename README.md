@@ -56,7 +56,7 @@ The dashboard lets you:
 - `POST /api/jobs/{job_id}/publish/instagram`
 
 ## Test
-`pip install -r requirements.txt pytest`, then `pytest -q`.
+`pip install -r requirements-dev.txt`, then run `python scripts/verify_catalogue.py` and `pytest -q`.
 
 ## Security
 Never commit `.env`, OAuth tokens, client-secret files, access tokens, private media or personal information. See `docs/SAFETY_AND_PUBLISHING.md`, `docs/PROVIDERS.md`, `docs/OPERATIONS.md`, `docs/CLOUD_DEPLOYMENT.md` and `docs/CONNECTION_CHECKLIST.md`.
