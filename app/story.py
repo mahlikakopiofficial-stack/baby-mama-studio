@@ -38,9 +38,9 @@ def _lesson(outline: dict) -> str:
 
 
 def _episode_hook(episode: dict, outline: dict) -> str:
-    # Build the hook from the episode's actual dilemma, not a recycled title slogan.
+    # A short curiosity-led opening, unique to the episode's actual dilemma.
     challenge = _sentence(outline["challenge"]).rstrip(".!?")
-    return f"{episode['title']}: {challenge[0].lower() + challenge[1:]} — what will the friends do?"
+    return f"Oh, look! {episode['title']} — {challenge[0].lower() + challenge[1:]} What happens next?"
 
 
 def _dialogue(mama: str, papa: str, guest: str, outline: dict) -> list:
@@ -115,11 +115,12 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
         f"**Target runtime:** {episode.get('target_duration_seconds',240)} seconds  ",
         f"**Episode takeaway:** {lesson}", "",
         "## Full episode screenplay", "",
-        f"Narrator: Welcome to Baby Mama & Baby Papa! Today's one-of-a-kind adventure is {episode['title']}.", ""
+        f"Narrator: Hello, little explorers! Welcome back to Baby Mama and Baby Papa. Get ready for a brand-new little adventure: {episode['title']}!", "",
+        "**Narrator performance:** Warm, bright, expressive and clear; smile in the voice, vary the energy gently, pause before surprises, and slow down for the lesson. Keep the same narrator voice in every episode.", ""
     ]
     voice_lines.append({
         "speaker": "narrator",
-        "text": f"Welcome to Baby Mama and Baby Papa! Today's one-of-a-kind adventure is {episode['title']}.",
+        "text": f"Hello, little explorers! Welcome back to Baby Mama and Baby Papa. Get ready for a brand-new little adventure: {episode['title']}!",
         "scene": 0
     })
 
@@ -172,23 +173,28 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
 
     short_lines = [
         hook,
-        f"The little problem: {challenge}",
-        f"The friends' idea: {activity}",
-        f"And the happy result: {resolution}",
-        f"Remember: {lesson}"
+        f"Can Baby Mama and Baby Papa figure it out? {challenge}",
+        f"Watch their clever little plan: {activity}",
+        f"And here comes the happy surprise! {resolution}",
+        f"Come back for another little adventure with Baby Mama and Baby Papa!"
     ]
     social_copy = {
-        "youtube_title": f"{episode['title']} | Baby Mama & Baby Papa",
+        "youtube_title": f"{episode['title']} | Baby Mama & Baby Papa | A Little Adventure",
         "youtube_description": (
-            f"In {episode['title']}, {premise} {challenge} {activity} "
-            f"{resolution} An original, gentle story for families."
+            f"A brand-new Baby Mama & Baby Papa adventure! {premise} "
+            f"{challenge} {activity} {resolution} "
+            "Enjoy an original, gentle story about curiosity, friendship and learning together. "
+            "Subscribe with a grown-up for more little adventures."
         ),
+        "youtube_tags": ["Baby Mama and Baby Papa", "kids stories", "family friendly animation", "preschool stories", "friendship for kids", episode['title']],
         "instagram_caption": (
-            f"{hook}\n\n{resolution} Come discover this story's special moment with Baby Mama & Baby Papa!"
+            f"{hook}\n\n{activity} ✨ {resolution}\n\nFollow along with Baby Mama & Baby Papa for another little adventure!"
         ),
-        "hashtags": ["#BabyMamaAndBabyPapa", "#KidsStories", "#FamilyFriendly", "#LittleDiscoveries"],
+        "hashtags": ["#BabyMamaAndBabyPapa", "#KidsStories", "#PreschoolStories", "#FamilyFriendly", "#LittleAdventures", "#AnimatedStories"],
         "made_for_kids": True,
-        "synthetic_voice_disclosure": "Narration and character voices are AI-generated."
+        "synthetic_voice_disclosure": "Narration and character voices are AI-generated.",
+        "audience_setting": "Made for Kids: review and set the correct audience designation in YouTube Studio.",
+        "vertical_edit_notes": "Open with the curiosity hook in the first 2 seconds; use large readable captions, quick visual changes, and a clear story payoff. Keep all important action inside the centre-safe area."
     }
     markdown += [
         "## Short-form version (15–60 seconds)", "",
@@ -211,6 +217,8 @@ def build_story_pack(episode: dict, destination: Path) -> dict:
             "short_format": "9:16 vertical MP4",
             "required_scene_assets": 6,
             "voiceover": "voiceover.mp3",
+            "narrator_voice": "en-US-JennyNeural",
+            "narrator_direction": "Warm, bright, expressive, clear; gentle energy changes and short dramatic pauses.",
             "subtitles": "subtitles.srt",
             "status": "story_pack_created_media_not_generated"
         }, indent=2)
