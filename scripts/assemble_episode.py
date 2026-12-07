@@ -20,9 +20,9 @@ def run(command):
 def _subtitle_filter(path: Path, font_size: int) -> str:
     """Build an FFmpeg subtitles filter with Windows/POSIX path escaping."""
     value = path.resolve().as_posix()
-    for old, new in (("\\", "\\\\"), (":", "\\:"), "'", "\\'"),
-                     (",", "\\,"), ("[", "\\["), ("]", "\\]")):
-        value = value.replace(old, new)
+    value = (value.replace("\\", "\\\\").replace(":", "\\:")
+             .replace("'", "\\'").replace(",", "\\,")
+             .replace("[", "\\[").replace("]", "\\]"))
     style = f"FontName=Arial,FontSize={font_size},Outline=2,Shadow=1,MarginV=48"
     return f"subtitles='{value}':force_style='{style}'"
 
