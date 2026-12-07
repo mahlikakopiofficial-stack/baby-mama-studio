@@ -13,6 +13,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
-      - run: python -m compileall -q app publishers
+      - run: python -m compileall -q app publishers scripts
       - run: python scripts/verify_catalogue.py
       - run: pytest -q

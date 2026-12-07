@@ -1,62 +1,64 @@
 # Baby Mama Studio
 
-**Baby Mama & Baby Papa** is an original, family-friendly short and long-form children's entertainment series. This repository contains the production planning app and workflows for a 100-episode roadmap.
+**Baby Mama & Baby Papa** is an original family-friendly animated story series. The studio contains a 100-episode catalogue, character bible, individual episode story seeds, screenplay generation, optional voice generation, a dashboard, media QA and social-platform adapters.
 
-## What this project provides
-- A 100-episode catalogue across 10 seasons.
-- A canonical character bible for Baby Mama, Baby Papa and recurring friends.
-- Story-pack generation: episode script, six-scene shot list, narration draft and social copy.
-- Batch job queue and a web dashboard.
-- Asset upload workflow for landscape YouTube episodes and vertical Shorts/Reels.
-- FFprobe quality checks before release.
-- YouTube Data API and Instagram Graph API publishing adapters.
-- Docker setup, CI tests, security controls and cloud deployment guidance.
+## Implemented in this repository
+- 100 episodes across 10 seasons, each with its own story premise, challenge, activity and resolution.
+- A permanent character bible and consistency prompt embedded into every generated scene.
+- Six-scene episode script, 240-second scene plan, dialogue/narration lines, visual prompts, 15–60 second short-form script and social copy.
+- Optional AI voice generation through the community-maintained `edge-tts` Python package, producing an MP3 voice track and SRT subtitles.
+- Dashboard controls to generate/listen to the voice track and download a production ZIP.
+- FFprobe technical checks for the 16:9 full episode and 9:16 Short/Reel.
+- YouTube and Instagram publishing adapters with disabled-by-default publishing and duplicate-send protection.
 
-## Current integration status
-This is a **production-planning and orchestration foundation**, not an unlimited AI-video service. Real video/image/voice generation requires a separately authorized provider; the app creates story packs and accepts finished video assets. Publishing is disabled by default. YouTube uploads default to private, and content is marked made-for-kids in upload metadata. A parent/guardian or authorized adult account owner must manage platform verification, OAuth and any paid services.
+## What is not yet automated
+This code does **not** generate finished animated video scenes. It creates story and visual prompts, and it can create speech audio after the optional voice dependency is installed. The actual animated footage still requires a video-generation service and editing into:
+- YouTube master: 16:9, target 3–5 minutes.
+- Shorts/Reels: 9:16, target 15–60 seconds.
 
-## Quick start (Windows)
-1. Install Python 3.11+ and FFmpeg, or install Docker Desktop.
-2. Copy `.env.example` to `.env`. Keep publishing disabled while testing.
-3. Run `docker compose up --build`, or use the Python instructions below.
-4. Open `http://localhost:8000`.
-5. Select one episode, create a batch, and review the generated story pack.
+Higgsfield's developer API is a separate paid service with a prepaid API balance. A website plan does not automatically include API generation credit. Do not configure an API key, enable billing or submit paid generation without the responsible adult account owner choosing a model and approving the spending limit. See `docs/MEDIA_GENERATION.md`.
 
-Python:
+## Windows setup
+1. Install Python 3.11+ and FFmpeg (or Docker Desktop).
+2. Copy `.env.example` to `.env`. Keep `PUBLISHING_ENABLED=false` and `AUTO_PUBLISH=false`.
+3. Install dependencies:
+   ```powershell
+   pip install -r requirements-dev.txt -r requirements-media.txt
+   ```
+4. Start the API and worker in separate PowerShell terminals:
+   ```powershell
+   uvicorn app.main:app --reload
+   ```
+   ```powershell
+   python -m app.worker
+   ```
+5. Open `http://localhost:8000`.
+
+Docker: `docker compose up --build` (the API and worker share the local data and storage volumes).
+
+## Prepare all 100 written episode packs
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+python scripts/export_all_scripts.py
 ```
-In a second terminal run `python -m app.workers.runner`.
+This writes each episode's screenplay, shot list, voice lines, short-form script, social copy and render manifest under `storage/preproduction/BM-001` through `BM-100`. It does not produce video footage.
 
-## Production flow
-`planned → queued → scripting → awaiting_assets → review_required → ready → publishing → published`
-
-The dashboard lets you:
-1. Choose one episode or a batch of up to 10.
-2. Generate its script, narration and shot-list.
-3. Upload a finished 16:9 MP4 and a separate 9:16 MP4.
-4. Run media validation. Both cuts must pass before a job can be marked ready.
-5. Use the optional platform adapters after credentials are configured and an adult account owner approves the release setup.
+## Create one production
+1. Select an episode in the dashboard and create a batch of one.
+2. When the worker marks it `awaiting_assets`, open or download its production pack.
+3. Select **Generate voice**; then **Play voice** to review the MP3 and check SRT subtitles.
+4. Use the character bible and scene prompts with an adult-authorized video provider to create the animation, then edit the master and vertical cut.
+5. Upload both MP4 files. They must pass the technical QA checks before publishing can proceed.
+6. Social publishing still requires authorized YouTube/Meta credentials and account-owner review.
 
 ## API
-- `GET /health`
-- `GET /api/configuration` — reports missing integrations without exposing secrets.
-- `GET /api/episodes`
-- `POST /api/jobs` — `{"episode_id":"BM-001"}`
-- `POST /api/jobs/batch` — `{"episode_ids":["BM-001","BM-002"]}`
-- `GET /api/jobs`
-- `GET /api/jobs/{job_id}`
-- `POST /api/jobs/{job_id}/assets` — multipart `asset_type` and `file`
-- `POST /api/jobs/{job_id}/quality-check`
-- `POST /api/jobs/{job_id}/publish/youtube`
-- `POST /api/jobs/{job_id}/publish/youtube_short`
-- `POST /api/jobs/{job_id}/publish/instagram`
+- `GET /health`, `GET /api/configuration`, `GET /api/episodes`, `GET /api/characters`
+- `POST /api/jobs`, `POST /api/jobs/batch`, `GET /api/jobs`, `GET /api/jobs/{job_id}`
+- `GET /api/jobs/{job_id}/script`
+- `POST /api/jobs/{job_id}/voice`, `GET /api/jobs/{job_id}/voice`
+- `GET /api/jobs/{job_id}/production-pack`
+- `POST /api/jobs/{job_id}/assets`, `POST /api/jobs/{job_id}/quality-check`
+- `POST /api/jobs/{job_id}/publish/{youtube|youtube_short|instagram}`
 
-## Test
-`pip install -r requirements-dev.txt`, then run `python scripts/verify_catalogue.py` and `pytest -q`.
+Tests: `python scripts/verify_catalogue.py` and `pytest -q`.
 
-## Security
-Never commit `.env`, OAuth tokens, client-secret files, access tokens, private media or personal information. See `docs/SAFETY_AND_PUBLISHING.md`, `docs/PROVIDERS.md`, `docs/OPERATIONS.md`, `docs/CLOUD_DEPLOYMENT.md` and `docs/CONNECTION_CHECKLIST.md`.
+Never commit API keys, OAuth tokens, client-secret files, generated private media or personal information. Publishing and any paid generation must stay disabled until the responsible adult account owner has reviewed and authorized the setup.

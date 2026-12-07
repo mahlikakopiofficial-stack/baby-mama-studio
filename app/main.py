@@ -1,9 +1,13 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
+from io import BytesIO
+import importlib.util
 import secrets
 import os
+import shutil
+import zipfile
 from fastapi import FastAPI, Depends, Header, HTTPException, UploadFile, File, Form
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -81,8 +85,9 @@ def configuration():
         "auto_publish_platforms": platforms,
         "automatic_publishing_ready": settings.auto_publish and settings.publishing_enabled and not missing_platforms,
         "missing_platforms": missing_platforms,
+        "voice_generation_available": importlib.util.find_spec("edge_tts") is not None and shutil.which(settings.ffmpeg_bin) is not None,
         "video_generation_configured": False,
-        "notes": ["An external AI video provider has not been connected in this build."]
+        "notes": ["Voice generation uses the optional edge-tts online service.", "Animated footage still requires a separately authorized video-generation provider."]
     }
 
 
@@ -133,6 +138,80 @@ def job_script(job_id: str):
     if not job or not job.get("story_path") or not Path(job["story_path"]).exists():
         raise HTTPException(404, "Script is not ready.")
     return FileResponse(job["story_path"], media_type="text/markdown", filename="episode-script.md")
+
+
+
+@app.post("/api/jobs/{job_id}/voice", dependencies=[Depends(require_dashboard_key)])
+def generate_job_voice(job_id: str):
+    job = get_job(job_id)
+    if not job or not job.get("story_path"):
+        raise HTTPException(404, "Create the episode story pack before generating voice.")
+    folder = Path(job["story_path"]).resolve().parent
+    try:
+        folder.relative_to(settings.storage_dir.resolve())
+    except ValueError:
+        raise HTTPException(403, "Story assets must remain inside configured storage.")
+    if not (folder / "voice_lines.json").is_file():
+        raise HTTPException(409, "Voice lines are not ready.")
+    try:
+        from app.audio import generate_voice_track
+        result = generate_voice_track(
+            folder, ffmpeg_bin=settings.ffmpeg_bin, ffprobe_bin=settings.ffprobe_bin,
+            mama_voice=os.getenv("VOICE_BABY_MAMA", "en-US-AvaNeural"),
+            papa_voice=os.getenv("VOICE_BABY_PAPA", "en-US-AndrewNeural"),
+            narrator_voice=os.getenv("VOICE_NARRATOR", "en-US-JennyNeural")
+        )
+    except ImportError:
+        raise HTTPException(503, "Install voice support with: pip install -r requirements-media.txt")
+    except Exception as exc:
+        raise HTTPException(502, f"Voice generation failed: {exc}")
+    return {"status": "voice_ready", **result}
+
+
+@app.get("/api/jobs/{job_id}/voice", dependencies=[Depends(require_dashboard_key)])
+def download_job_voice(job_id: str):
+    job = get_job(job_id)
+    if not job or not job.get("story_path"):
+        raise HTTPException(404, "Job not found.")
+    folder = Path(job["story_path"]).resolve().parent
+    audio_file = folder / "voiceover.mp3"
+    if not audio_file.is_file():
+        raise HTTPException(404, "Voice track has not been generated yet.")
+    try:
+        audio_file.resolve().relative_to(settings.storage_dir.resolve())
+    except ValueError:
+        raise HTTPException(403, "Audio must remain inside configured storage.")
+    return FileResponse(audio_file, media_type="audio/mpeg",
+                        filename=f"{job['episode_id']}-voiceover.mp3")
+
+
+@app.get("/api/jobs/{job_id}/production-pack", dependencies=[Depends(require_dashboard_key)])
+def download_production_pack(job_id: str):
+    job = get_job(job_id)
+    if not job or not job.get("story_path"):
+        raise HTTPException(404, "Story pack is not ready.")
+    folder = Path(job["story_path"]).resolve().parent
+    try:
+        folder.relative_to(settings.storage_dir.resolve())
+    except ValueError:
+        raise HTTPException(403, "Production assets must remain inside configured storage.")
+    if not folder.is_dir():
+        raise HTTPException(404, "Story pack folder is missing.")
+    buffer = BytesIO()
+    include = ["script.md", "shotlist.json", "voice_lines.json", "narration.txt",
+               "short_script.txt", "social_copy.json", "render_manifest.json",
+               "voiceover.mp3", "subtitles.srt"]
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name in include:
+            path = folder / name
+            if path.is_file():
+                archive.write(path, arcname=name)
+        archive.write(ROOT / "seed" / "characters.json", arcname="characters.json")
+    buffer.seek(0)
+    return StreamingResponse(
+        buffer, media_type="application/zip",
+        headers={"Content-Disposition": f"attachment; filename={job['episode_id']}-production-pack.zip"}
+    )
 
 
 def _platform_is_configured(platform: str) -> bool:

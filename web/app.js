@@ -55,7 +55,9 @@ function updateBatchButton() {
 function renderConfiguration(data) {
   const items = [
     ["Backend", true, "API is responding."],
-    ["Video generation", false, "No AI video provider is configured. Connect an approved provider adapter."],
+    ["Episode scripts", true, "100 individual story outlines create a six-scene screenplay, voice lines, shot list and social copy."],
+    ["Voice generation", data.voice_generation_available, data.voice_generation_available ? "Voice service and FFmpeg are available; use Generate voice on a queued episode." : "Install requirements-media.txt and FFmpeg to create audio."],
+    ["AI video generation", false, "Not connected. Animated scene generation still requires an authorized provider and model; API access may cost extra."],
     ["YouTube", data.youtube_configured, data.youtube_configured ? "OAuth client file is present; token flow is completed on the server." : "Add OAuth client JSON and authorize a channel owner."],
     ["Instagram Reels", data.instagram_configured, data.instagram_configured ? "Required Meta environment fields are present." : "Add professional account ID, API version, access token and public media URL."],
     ["Cloud media hosting", data.public_media_configured, data.public_media_configured ? "Public media URL base is configured." : "Required for Instagram to fetch your video files."],
@@ -103,6 +105,9 @@ function renderJobs(jobs) {
         <label>Short/Reel · 9:16<input type="file" accept="video/mp4" data-upload="vertical_video"></label>
         <button class="button button-small" data-check>Run quality check</button>
         <button class="button button-small" data-script>Open script</button>
+        <button class="button button-small" data-pack>Download production pack</button>
+        <button class="button button-small" data-voice>Generate voice</button>
+        <button class="button button-small" data-play-voice>Play voice</button>
       </div><div class="job-message" aria-live="polite"></div>
     </div>`).join("") || '<p class="muted">No production jobs yet.</p>';
 
@@ -137,6 +142,41 @@ function renderJobs(jobs) {
         await refresh();
       } catch (error) { message.textContent = error.message; }
     });
+
+    card.querySelector("[data-pack]").addEventListener("click", async () => {
+      try {
+        const key = localStorage.getItem("babyMamaDashboardKey");
+        const headers = key ? {Authorization: `Bearer ${key}`} : {};
+        const response = await fetch(`/api/jobs/${card.dataset.job}/production-pack`, {headers});
+        if (!response.ok) throw new Error("Production pack is not ready.");
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url; link.download = "production-pack.zip"; link.click();
+        URL.revokeObjectURL(url);
+      } catch (error) { card.querySelector(".job-message").textContent = error.message; }
+    });
+    card.querySelector("[data-voice]").addEventListener("click", async () => {
+      const message = card.querySelector(".job-message");
+      try {
+        message.textContent = "Generating AI voice and subtitles…";
+        const result = await api(`/api/jobs/${card.dataset.job}/voice`, {method:"POST"});
+        message.textContent = `Voice track ready (${result.duration_seconds}s, ${result.segments} speech segments). Use Play voice to listen.`;
+      } catch (error) { message.textContent = error.message; }
+    });
+    card.querySelector("[data-play-voice]").addEventListener("click", async () => {
+      const key = localStorage.getItem("babyMamaDashboardKey");
+      const headers = key ? {Authorization: `Bearer ${key}`} : {};
+      try {
+        const response = await fetch(`/api/jobs/${card.dataset.job}/voice`, {headers});
+        if (!response.ok) throw new Error("Generate the voice track first.");
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        await audio.play();
+        audio.addEventListener("ended", () => URL.revokeObjectURL(url), {once:true});
+      } catch (error) { card.querySelector(".job-message").textContent = error.message; }
+    });
+
     card.querySelector("[data-script]").addEventListener("click", async () => {
       const key = localStorage.getItem("babyMamaDashboardKey");
       const headers = key ? {Authorization:`Bearer ${key}`} : {};

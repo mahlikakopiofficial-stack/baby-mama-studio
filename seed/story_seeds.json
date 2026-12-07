@@ -1,0 +1,602 @@
+{
+  "BM-001": {
+    "premise": "A sunny playroom welcome mat becomes a little stage where Baby Mama and Baby Papa meet and introduce themselves.",
+    "challenge": "Both want to choose the first toy, and they talk at the same time.",
+    "activity": "They take turns choosing a toy and invite Teddy into their welcome circle.",
+    "resolution": "The babies learn that a warm hello and taking turns can start a friendship."
+  },
+  "BM-002": {
+    "premise": "Teddy is not in his usual basket, so the babies look for him using familiar picture clues.",
+    "challenge": "The first places they check are empty, and the room feels confusing.",
+    "activity": "They remember story time, ask a grown-up for a hint, and check the book basket.",
+    "resolution": "They find Teddy beside the books and celebrate careful searching."
+  },
+  "BM-003": {
+    "premise": "Grey clouds gather outside, so the friends plan a gentle indoor dance instead of their garden game.",
+    "challenge": "They feel disappointed because they expected a sunny day.",
+    "activity": "They listen to the raindrops and invent slow, seated dance moves on the play mat.",
+    "resolution": "A changed plan becomes a cheerful dance they can all enjoy."
+  },
+  "BM-004": {
+    "premise": "Two toy baskets have become mixed together after a busy playtime.",
+    "challenge": "The babies are unsure which toys belong in each basket.",
+    "activity": "They sort toys by picture labels and ask each other where special toys belong.",
+    "resolution": "The room is tidy and the friends feel proud of their teamwork."
+  },
+  "BM-005": {
+    "premise": "A new little friend arrives at the playroom with a shy wave.",
+    "challenge": "The visitor is not sure whether anyone wants to play.",
+    "activity": "The babies offer a friendly greeting and two simple toy choices, then let the visitor decide.",
+    "resolution": "The new friend joins the welcome game at their own pace."
+  },
+  "BM-006": {
+    "premise": "A small hand drum makes a gentle sound when tapped softly.",
+    "challenge": "The first rhythm is too mixed up for the friends to follow.",
+    "activity": "They take turns making one soft beat and leaving a pause for the next friend.",
+    "resolution": "A simple shared rhythm brings everyone into the music circle."
+  },
+  "BM-007": {
+    "premise": "A colorful block tower leans to one side in the playroom.",
+    "challenge": "Adding more blocks makes the tower wobble even more.",
+    "activity": "They build a wider base with large soft blocks, one level at a time.",
+    "resolution": "The tower stands steady and the friends discover why a strong base helps."
+  },
+  "BM-008": {
+    "premise": "A little blue ball rolls across the soft mat and stops near a low shelf.",
+    "challenge": "The ball is partly hidden and the babies cannot see how to reach it safely.",
+    "activity": "They point out where it stopped and ask a grown-up to retrieve it.",
+    "resolution": "The ball returns for a gentle rolling game in the open play area."
+  },
+  "BM-009": {
+    "premise": "A decorated play box is filled with familiar toys for a guessing game.",
+    "challenge": "Each friend has a different guess and they all want to open it first.",
+    "activity": "They take turns lifting one safe toy at a time and describing its shape and color.",
+    "resolution": "The box becomes a shared guessing game where every idea matters."
+  },
+  "BM-010": {
+    "premise": "The playroom grows quiet as evening arrives and the friends prepare Teddy for bedtime.",
+    "challenge": "They are still excited from the day's play and find it hard to slow down.",
+    "activity": "They put toys away, choose a calm picture book, and listen to a gentle lullaby.",
+    "resolution": "The friends say goodnight feeling settled and cared for."
+  },
+  "BM-011": {
+    "premise": "A soft pillow arrangement looks like a pretend mountain in the story corner.",
+    "challenge": "The babies wonder how to make their pretend mountain welcoming without climbing on it.",
+    "activity": "A grown-up arranges low cushions and toy animals explore the pretend landscape from the floor.",
+    "resolution": "The pillow mountain becomes a safe imaginative world for the toys."
+  },
+  "BM-012": {
+    "premise": "A grown-up blows a few bubbles through the playroom for a short supervised bubble hello.",
+    "challenge": "The bubbles drift away before the babies can count them all.",
+    "activity": "They watch carefully and count the bubbles they can see without chasing them.",
+    "resolution": "The bubble hello ends with a happy wave and counting practice."
+  },
+  "BM-013": {
+    "premise": "A shape parade is planned with a circle, square, triangle, and star.",
+    "challenge": "The friends mix up the shape names when the cards appear in a new order.",
+    "activity": "They compare corners and curved edges, then match each large shape to its picture card.",
+    "resolution": "The shape parade sets off with every shape in the right place."
+  },
+  "BM-014": {
+    "premise": "A chunky toy train needs a musical station for each carriage.",
+    "challenge": "The friends have different ideas about what each station should sound like.",
+    "activity": "They choose one gentle sound for each stop and take turns being the conductor.",
+    "resolution": "The train makes a little music journey with room for both ideas."
+  },
+  "BM-015": {
+    "premise": "Blue and yellow color cards have been placed in the wrong baskets during an art activity.",
+    "challenge": "The babies expect each color to stay in its usual basket.",
+    "activity": "They compare the cards, name the colors, and sort them with washable art materials.",
+    "resolution": "The color baskets are ready for a bright new picture."
+  },
+  "BM-016": {
+    "premise": "A pretend picnic blanket is set in the reading room and Teddy is hiding behind a cushion.",
+    "challenge": "The babies cannot see Teddy from their first picnic spot.",
+    "activity": "They take turns looking behind the large cushions and describing what they notice.",
+    "resolution": "Teddy joins the picnic and everyone shares pretend fruit from a story basket."
+  },
+  "BM-017": {
+    "premise": "A chunky picture puzzle shows a garden scene with one piece turned the wrong way.",
+    "challenge": "The piece does not fit when the babies push it into the space.",
+    "activity": "They pause, turn the piece gently, and compare its picture edges before trying again.",
+    "resolution": "The garden picture is complete through patience and careful matching."
+  },
+  "BM-018": {
+    "premise": "Ducky invites the babies to invent a gentle waddle dance beside the play mat.",
+    "challenge": "Their first steps do not match the slow music.",
+    "activity": "They listen to the beat and choose one small movement at a time.",
+    "resolution": "Ducky's dance becomes a simple routine every friend can follow."
+  },
+  "BM-019": {
+    "premise": "The toy animals want to join a parade, but they need a clear order.",
+    "challenge": "Everyone tries to lead the parade at once.",
+    "activity": "The babies make a picture order and invite each toy to take a turn at the front.",
+    "resolution": "The parade finishes with every toy included."
+  },
+  "BM-020": {
+    "premise": "The playroom is full of toys after a busy morning and the friends want to tidy together.",
+    "challenge": "They are unsure which toy belongs in each basket.",
+    "activity": "They follow picture labels and work on one small area at a time.",
+    "resolution": "The room is tidy and the friends celebrate being helpful."
+  },
+  "BM-021": {
+    "premise": "A grown-up invites the babies to look at a garden from a safe path and notice its colors.",
+    "challenge": "There are many interesting things, and the babies are unsure what to notice first.",
+    "activity": "They choose one flower, one tree, and one butterfly to observe from the path.",
+    "resolution": "The garden visit becomes a calm moment of noticing nature."
+  },
+  "BM-022": {
+    "premise": "A large fallen leaf has a shape that looks different from the leaf in a picture book.",
+    "challenge": "The babies are not sure whether its edges are smooth or pointy.",
+    "activity": "With a grown-up holding the leaf, they trace its outline on paper and compare the shapes.",
+    "resolution": "They make a leaf picture and learn that leaves have different outlines."
+  },
+  "BM-023": {
+    "premise": "A pinwheel turns gently in the breeze while the friends watch from a sheltered garden spot.",
+    "challenge": "The wind comes and goes, so the pinwheel does not spin all the time.",
+    "activity": "They wait, notice the moving air, and describe when the pinwheel turns faster or slower.",
+    "resolution": "The friends discover that wind can be noticed by what it moves."
+  },
+  "BM-024": {
+    "premise": "A cheerful birdsong can be heard from a nearby tree while the friends sit with a grown-up.",
+    "challenge": "The bird is too far away to see clearly.",
+    "activity": "They listen quietly, copy the rhythm with soft humming, and draw an imaginary bird.",
+    "resolution": "The birdsong becomes a gentle listening and creativity activity."
+  },
+  "BM-025": {
+    "premise": "The friends want to make a picture using large pebble-shaped craft pieces.",
+    "challenge": "The pieces do not make the pattern they imagined at first.",
+    "activity": "They arrange the large pieces on a table, compare their colors, and try a new order.",
+    "resolution": "A bright pebble picture appears through patient arranging."
+  },
+  "BM-026": {
+    "premise": "After a rain shower, a rainbow appears in the sky beyond the garden.",
+    "challenge": "The colors seem to blend together when the babies try to name them quickly.",
+    "activity": "They use colored cards to look for each color one at a time.",
+    "resolution": "The rainbow becomes a friendly color-finding adventure."
+  },
+  "BM-027": {
+    "premise": "The friends look at a picture of a quiet pond while staying safely with a grown-up on a path.",
+    "challenge": "They wonder why the pond picture looks still while the trees look busy.",
+    "activity": "They compare the still water in the picture with leaves moving in the breeze.",
+    "resolution": "They learn to notice different kinds of movement without going near the water."
+  },
+  "BM-028": {
+    "premise": "A lamp and a large toy figure make a funny shadow on the playroom wall.",
+    "challenge": "The shadow changes when the lamp is moved.",
+    "activity": "With a grown-up managing the lamp, the babies move the toy and observe its shadow from a safe distance.",
+    "resolution": "The friends discover that light and objects can make changing shadows."
+  },
+  "BM-029": {
+    "premise": "The babies start a nature journal with drawings of leaves, clouds, and flowers they noticed.",
+    "challenge": "They cannot remember which drawing belongs to which day.",
+    "activity": "They add a simple picture label and tell a grown-up what they saw.",
+    "resolution": "Their journal becomes a keepsake of careful observations."
+  },
+  "BM-030": {
+    "premise": "The friends want to say thank you to the garden after a peaceful visit.",
+    "challenge": "They are unsure how to help without touching delicate plants.",
+    "activity": "With a grown-up, they water a sturdy potted plant using a small child-safe watering can.",
+    "resolution": "The friends thank the garden by caring for it gently."
+  },
+  "BM-031": {
+    "premise": "Teddy's picture cards show one, two, three, and four little hugs.",
+    "challenge": "The babies skip a number when they count too quickly.",
+    "activity": "They point to each picture once and count slowly together.",
+    "resolution": "Teddy's counting game ends with four careful counts."
+  },
+  "BM-032": {
+    "premise": "A basket contains large and small toy shapes for a sorting game.",
+    "challenge": "The babies mix up the sizes when the shapes are different colors.",
+    "activity": "They compare each shape with large and small picture cards.",
+    "resolution": "The toys are sorted by size, not by color."
+  },
+  "BM-033": {
+    "premise": "A movement story uses the words up, down, and around while the friends stay on the floor.",
+    "challenge": "They confuse the directions when the actions change quickly.",
+    "activity": "They use their hands and toy figures to show one direction at a time.",
+    "resolution": "The friends can name each direction and follow the gentle game."
+  },
+  "BM-034": {
+    "premise": "A big letter B appears on a bright picture card beside a ball and a bear.",
+    "challenge": "The babies notice that the words sound different even though they begin with the same letter.",
+    "activity": "They say the letter name and listen for the beginning sound in ball, bear, and Baby.",
+    "resolution": "The letter B becomes familiar through playful examples."
+  },
+  "BM-035": {
+    "premise": "Mimi brings a pattern card with a missing picture in the middle.",
+    "challenge": "The repeated shapes are difficult to follow at first.",
+    "activity": "The babies say the pattern aloud and place the matching large shape in the gap.",
+    "resolution": "Mimi's pattern is complete and everyone spots the repeat."
+  },
+  "BM-036": {
+    "premise": "The friends look at picture faces showing happy, calm, and curious feelings.",
+    "challenge": "They find that one face can look a little like another.",
+    "activity": "They talk about what each face might be feeling and remember that people can feel differently.",
+    "resolution": "The babies learn that naming feelings can help them understand one another."
+  },
+  "BM-037": {
+    "premise": "Several sound cards match simple instruments and gentle everyday noises.",
+    "challenge": "The babies match two sounds to the wrong pictures.",
+    "activity": "They listen again, compare high and low sounds, and try each match slowly.",
+    "resolution": "Every sound finds its picture."
+  },
+  "BM-038": {
+    "premise": "A picture game asks the friends to find opposite pairs such as big and little or fast and slow.",
+    "challenge": "They try to match pictures that are not opposites.",
+    "activity": "They compare one pair at a time and explain what makes them different.",
+    "resolution": "The opposite game ends with a clear set of matching pairs."
+  },
+  "BM-039": {
+    "premise": "Three picture cards show the beginning, middle, and end of a tiny story.",
+    "challenge": "The cards are placed in the wrong order.",
+    "activity": "The babies describe what might happen first, next, and last, then arrange the pictures.",
+    "resolution": "A simple story comes to life in the right order."
+  },
+  "BM-040": {
+    "premise": "The friends look back at their favorite learning games from the season.",
+    "challenge": "They cannot remember every activity at once.",
+    "activity": "They choose one favorite from shapes, sounds, counting, and feelings to share with Teddy.",
+    "resolution": "They celebrate how much they learned by helping each other."
+  },
+  "BM-041": {
+    "premise": "Morning light fills the room and the babies begin their day with a cheerful hello.",
+    "challenge": "They want to start playing before the morning routine is finished.",
+    "activity": "They follow a simple picture routine with a grown-up: greet, wash hands, and get ready.",
+    "resolution": "The day begins calmly and happily."
+  },
+  "BM-042": {
+    "premise": "The friends prepare a pretend snack-time story using picture cards of familiar foods.",
+    "challenge": "They want to choose everything at once.",
+    "activity": "They take turns choosing a card and talk with a grown-up about snacks prepared safely for them.",
+    "resolution": "Snack time becomes a friendly moment of choice and conversation."
+  },
+  "BM-043": {
+    "premise": "A cozy book corner has a new picture book waiting on the soft rug.",
+    "challenge": "The babies both want to turn the page first.",
+    "activity": "They take turns pointing to a picture and listening to the story together.",
+    "resolution": "The book corner becomes a favorite place to share a story."
+  },
+  "BM-044": {
+    "premise": "A grown-up is setting up a little table and asks the babies to help with light, safe tasks.",
+    "challenge": "The friends choose the same job and leave another job waiting.",
+    "activity": "They divide the picture cards and carry light napkins one at a time with their grown-up nearby.",
+    "resolution": "The table is ready and the friends feel useful as a team."
+  },
+  "BM-045": {
+    "premise": "A basket of clean socks has colorful pairs that need matching.",
+    "challenge": "The babies match by color but overlook the patterns.",
+    "activity": "They compare both color and pattern and lay each pair together.",
+    "resolution": "The socks are matched and the laundry basket is ready."
+  },
+  "BM-046": {
+    "premise": "A friendly doorbell sound announces that a visitor has arrived.",
+    "challenge": "The babies are curious and hurry toward the door.",
+    "activity": "They stop in the playroom and let their grown-up answer the door.",
+    "resolution": "They learn that a trusted grown-up handles the door and welcomes visitors."
+  },
+  "BM-047": {
+    "premise": "The friends notice that their toys and games have made them feel a little tired.",
+    "challenge": "They are not sure whether to keep playing or take a quiet break.",
+    "activity": "They choose a soft story, a quiet song, and a comfortable resting spot with their grown-up.",
+    "resolution": "A little rest gives the friends a peaceful reset."
+  },
+  "BM-048": {
+    "premise": "A clean laundry basket has many socks, but one matching sock is not visible.",
+    "challenge": "The babies search in a hurry and mix up the pairs.",
+    "activity": "They check the clean basket one section at a time and compare the sock patterns.",
+    "resolution": "The missing sock is found beside its matching pair."
+  },
+  "BM-049": {
+    "premise": "The babies make a pretend photo day using drawings of their fictional friends and playroom moments.",
+    "challenge": "They cannot decide which memory to put first.",
+    "activity": "They choose one drawing each and arrange them in a simple picture album.",
+    "resolution": "The album celebrates their shared adventures without using real family photos."
+  },
+  "BM-050": {
+    "premise": "A picture routine board shows hello, play, tidy-up, story, and goodnight.",
+    "challenge": "The babies want to skip straight to the story.",
+    "activity": "They move a picture marker after each part of the day with a grown-up's help.",
+    "resolution": "The familiar routine makes the day feel comfortable and predictable."
+  },
+  "BM-051": {
+    "premise": "A paper moon hangs above the reading corner in a pretend night-sky scene.",
+    "challenge": "The friends want to reach up and pull it down.",
+    "activity": "A grown-up brings the paper decoration to the table so they can explore its shape safely.",
+    "resolution": "They make their own moon picture and imagine a quiet night sky."
+  },
+  "BM-052": {
+    "premise": "The friends build a pretend cloud castle with soft cushions arranged by a grown-up.",
+    "challenge": "The castle doorway is too small for the toy parade.",
+    "activity": "They make a wider doorway with the cushions and keep the play area low and open.",
+    "resolution": "The toy friends can visit the cloud castle together."
+  },
+  "BM-053": {
+    "premise": "Teddy's tiny spaceship is a cardboard pretend craft with stars drawn on the sides.",
+    "challenge": "The friends cannot agree which star should guide the pretend journey.",
+    "activity": "They choose a star together and invent a gentle countdown from three.",
+    "resolution": "The spaceship travels through an imaginary sky in a shared story."
+  },
+  "BM-054": {
+    "premise": "A friendly dragon appears in a picture book and seems worried that nobody understands its gentle roar.",
+    "challenge": "The dragon's loud pretend voice surprises the little friends.",
+    "activity": "They ask the dragon to show a quiet greeting and listen to what it wants to say.",
+    "resolution": "The dragon becomes a kind storybook friend."
+  },
+  "BM-055": {
+    "premise": "A rainbow bridge appears in the babies' picture-book adventure with one color on each arch.",
+    "challenge": "The friends mix up the order of the colors.",
+    "activity": "They place large color cards in order and use them to guide storybook characters across.",
+    "resolution": "The bridge is complete and every character reaches the other side."
+  },
+  "BM-056": {
+    "premise": "A music garden grows in the babies' imagination, with a different gentle sound for each flower.",
+    "challenge": "The sounds all play at once and become difficult to hear.",
+    "activity": "They listen to one sound at a time and make space for each instrument.",
+    "resolution": "The music garden becomes a calm little song."
+  },
+  "BM-057": {
+    "premise": "A tiny star in a bedtime picture book is still awake while the other stars rest.",
+    "challenge": "The star wonders how to settle down for the night.",
+    "activity": "The babies sing an original soft lullaby and count three twinkling stars.",
+    "resolution": "The star feels ready to rest in the story."
+  },
+  "BM-058": {
+    "premise": "A picture book takes the friends on an imaginary underwater visit with friendly fish illustrations.",
+    "challenge": "They want to know how the fish find their way around the colorful reef.",
+    "activity": "They compare fish shapes and colors in the book and draw a favorite fish.",
+    "resolution": "The undersea story ends with new picture-book discoveries."
+  },
+  "BM-059": {
+    "premise": "Teddy tries a pretend moonwalk on the soft playroom mat.",
+    "challenge": "His little steps keep going in different directions.",
+    "activity": "The babies show him a slow step, a pause, and another slow step.",
+    "resolution": "Teddy's moonwalk becomes a gentle rhythm game."
+  },
+  "BM-060": {
+    "premise": "A dreamland parade is planned with stars, clouds, and sleepy storybook animals.",
+    "challenge": "The friends forget who should lead the parade.",
+    "activity": "They make a simple picture order and let each character take a turn at the front.",
+    "resolution": "The dreamland parade finishes with everyone included."
+  },
+  "BM-061": {
+    "premise": "Mimi arrives at the playroom and would rather watch before joining the game.",
+    "challenge": "The babies are excited and keep asking her to play before she is ready.",
+    "activity": "They give Mimi time, offer two gentle choices, and let her decide how to join.",
+    "resolution": "Mimi joins when she feels comfortable and the friends respect her pace."
+  },
+  "BM-062": {
+    "premise": "A favorite toy is ready for a turn-taking game with all the friends.",
+    "challenge": "Everyone reaches for it at once.",
+    "activity": "They use a simple turn card so each friend knows when their turn will come.",
+    "resolution": "Everyone gets a fair turn and the game stays friendly."
+  },
+  "BM-063": {
+    "premise": "Baby Papa accidentally knocks over a small block picture while moving a toy.",
+    "challenge": "He feels unsure about what to say to Baby Mama.",
+    "activity": "He explains what happened, says sorry, and helps rebuild the picture.",
+    "resolution": "A kind apology and helpful action make things right."
+  },
+  "BM-064": {
+    "premise": "Baby Mama is excited and wants to give her friend a hug after a happy game.",
+    "challenge": "She remembers to ask first because friends can choose what feels comfortable.",
+    "activity": "She asks, waits for the answer, and offers a wave as another friendly choice.",
+    "resolution": "The friends show that kindness includes asking and respecting a choice."
+  },
+  "BM-065": {
+    "premise": "The friends planned an outdoor story time, but rain changes the plan.",
+    "challenge": "They feel disappointed because they were looking forward to the garden.",
+    "activity": "They choose an indoor book picnic and save the garden visit for another day.",
+    "resolution": "The friends discover that a new plan can still be a good day."
+  },
+  "BM-066": {
+    "premise": "Bingo is waiting for a turn with the favorite toy while the babies finish their game.",
+    "challenge": "Waiting feels long when everyone is excited.",
+    "activity": "The friends use a turn card and a short counting song to mark when the next turn arrives.",
+    "resolution": "Bingo gets a turn and everyone practices patient waiting."
+  },
+  "BM-067": {
+    "premise": "Picture cards show a range of feelings, from excited to worried to calm.",
+    "challenge": "The friends guess how someone feels without asking.",
+    "activity": "They talk about clues in the pictures and remember to ask a friend how they feel.",
+    "resolution": "The friends learn that listening is better than guessing."
+  },
+  "BM-068": {
+    "premise": "Each friend has a different favorite way to play with the same set of large blocks and picture cards.",
+    "challenge": "The babies assume everyone wants to play in exactly the same way.",
+    "activity": "They invite each friend to show an idea and build a shared picture with different parts.",
+    "resolution": "Different ideas fit together in one welcoming game."
+  },
+  "BM-069": {
+    "premise": "Mimi is trying to finish a picture and the paper keeps sliding on the table.",
+    "challenge": "The babies want to fix it quickly but do not know what help she wants.",
+    "activity": "They ask Mimi what would help and ask a grown-up to steady the table materials.",
+    "resolution": "Mimi finishes her picture with support she chose."
+  },
+  "BM-070": {
+    "premise": "A friendship garden is made from paper flowers, each one showing a kind thing a friend did.",
+    "challenge": "The flowers look alike and the babies cannot remember whose idea was whose.",
+    "activity": "They add a simple color mark and tell the story behind each flower.",
+    "resolution": "The garden becomes a reminder that every friend adds something special."
+  },
+  "BM-071": {
+    "premise": "The friends write an original hello song for their playroom welcome circle.",
+    "challenge": "They sing at different times and the words become mixed up.",
+    "activity": "They choose a short repeated greeting and leave a pause for each friend to sing.",
+    "resolution": "The hello song welcomes everyone with a steady rhythm."
+  },
+  "BM-072": {
+    "premise": "A clap-and-pause game invites the friends to copy a simple pattern.",
+    "challenge": "They keep clapping through the pause.",
+    "activity": "They listen to a slow example and use a picture cue to remember when to stop.",
+    "resolution": "The group can clap, pause, and start again together."
+  },
+  "BM-073": {
+    "premise": "Ducky's waddle beat begins with a slow rhythm that gets a little quicker.",
+    "challenge": "The friends try to move quickly before the beat changes.",
+    "activity": "They listen first, then make small safe movements that match the rhythm.",
+    "resolution": "Ducky's beat becomes a playful lesson in listening."
+  },
+  "BM-074": {
+    "premise": "A tiny tambourine joins the music basket for a gentle rhythm circle.",
+    "challenge": "Everyone wants to play at once, making the sound too busy.",
+    "activity": "They take turns shaking the instrument softly while the others listen.",
+    "resolution": "The tambourine gets its own bright moment in the song."
+  },
+  "BM-075": {
+    "premise": "Teddy looks a little left out when the friends begin their music game.",
+    "challenge": "The babies forget to include him in the first verse.",
+    "activity": "They make an original little song with a special line for Teddy.",
+    "resolution": "Teddy becomes part of the music circle."
+  },
+  "BM-076": {
+    "premise": "A colorful celebration is planned with big paper circles and bright art cards.",
+    "challenge": "The friends are unsure where each color should go.",
+    "activity": "They choose a color for each part of the room and create one shared picture.",
+    "resolution": "The room becomes a happy celebration of everyone's ideas."
+  },
+  "BM-077": {
+    "premise": "Bingo, Mimi, Ducky, Lulu, and Teddy want to join the friends' toy parade.",
+    "challenge": "The parade order is too long for the babies to remember.",
+    "activity": "They make a picture list and call each friend forward one by one.",
+    "resolution": "Every friend gets a place in the parade."
+  },
+  "BM-078": {
+    "premise": "A music game has fast and slow sections with a quiet pause in between.",
+    "challenge": "The friends move at one speed the whole time.",
+    "activity": "They listen for the change and use one slow move, one quick move, and one pause.",
+    "resolution": "The rhythm becomes easy to follow."
+  },
+  "BM-079": {
+    "premise": "The friends want to thank the grown-up who helped with their day.",
+    "challenge": "They cannot agree on one way to say thank you.",
+    "activity": "They make a short original thank-you chorus and add a friendly wave.",
+    "resolution": "Their song shares appreciation in a simple way."
+  },
+  "BM-080": {
+    "premise": "The playroom is ready for a little concert with all the friends as performers.",
+    "challenge": "The babies are unsure how to make the concert fair for everyone.",
+    "activity": "They plan a short turn for each character and leave room for the audience to join the final chorus.",
+    "resolution": "The big little concert becomes a celebration everyone can enjoy."
+  },
+  "BM-081": {
+    "premise": "A pretend toy shop opens in the playroom using picture labels and large toy displays.",
+    "challenge": "The friends all want to be the shopkeeper.",
+    "activity": "They take turns greeting customers, choosing a toy picture, and returning playthings to the shelf.",
+    "resolution": "The pretend shop becomes a friendly role-play game."
+  },
+  "BM-082": {
+    "premise": "The babies visit a library with a grown-up and look for a book about animals.",
+    "challenge": "There are many covers and the right shelf is not obvious.",
+    "activity": "They use a picture sign and ask the librarian for help.",
+    "resolution": "They find a book to enjoy together and learn that libraries are places to explore stories."
+  },
+  "BM-083": {
+    "premise": "A park picture hunt begins on a safe path with a grown-up nearby.",
+    "challenge": "The babies try to spot too many things at once.",
+    "activity": "They look for one leaf, one bench, and one bird picture at a time without leaving the path.",
+    "resolution": "The picture hunt ends with three careful discoveries."
+  },
+  "BM-084": {
+    "premise": "A storybook bus ride takes the friends through a colorful town.",
+    "challenge": "They are excited and forget the bus safety rules in their pretend story.",
+    "activity": "They sit in their pretend seats, wait for the grown-up driver, and stay seated until the stop.",
+    "resolution": "The bus story arrives safely at its destination."
+  },
+  "BM-085": {
+    "premise": "A farm picture book shows cows, sheep, chickens, and a tractor.",
+    "challenge": "The friends mix up which sound belongs to each animal.",
+    "activity": "They match each animal picture to a sound card and talk about visiting farms with a grown-up.",
+    "resolution": "The farm story ends with a new animal sound game."
+  },
+  "BM-086": {
+    "premise": "A museum picture book displays tiny everyday objects in a special gallery.",
+    "challenge": "The friends want to touch every picture and object.",
+    "activity": "They practice looking carefully, using quiet voices, and asking a grown-up before touching anything.",
+    "resolution": "The museum visit becomes a lesson in curiosity and respect."
+  },
+  "BM-087": {
+    "premise": "A friendly community helper appears in a picture story and asks how the town can work together.",
+    "challenge": "The babies do not know how different helpers support the neighborhood.",
+    "activity": "They match picture cards for helpers and their helpful jobs with a grown-up.",
+    "resolution": "The friends learn to appreciate people who help their community."
+  },
+  "BM-088": {
+    "premise": "A large picture map shows a path from the playroom to the cozy book corner.",
+    "challenge": "The babies confuse the start and finish points.",
+    "activity": "They follow the picture symbols one by one and describe where the path leads.",
+    "resolution": "They reach the book corner and learn how a simple map can guide a journey."
+  },
+  "BM-089": {
+    "premise": "A surprise welcome is planned for a friend returning to the playroom.",
+    "challenge": "The babies want to reveal the surprise before everything is ready.",
+    "activity": "They prepare a welcome drawing, wait together, and greet the friend when they arrive.",
+    "resolution": "The friend feels included in a kind and thoughtful welcome."
+  },
+  "BM-090": {
+    "premise": "The friends remember their favorite moments and choose a new little adventure from a storybook.",
+    "challenge": "They cannot decide which adventure to choose first.",
+    "activity": "They each name one favorite and combine the ideas into a shared picture-book journey.",
+    "resolution": "The best adventure is one the friends make together."
+  },
+  "BM-091": {
+    "premise": "The friends choose favorite colors for an original song and want to share them with Teddy.",
+    "challenge": "They each pick a different color and wonder how they can all fit into one song.",
+    "activity": "They add one color in each verse and repeat a simple original chorus.",
+    "resolution": "The song celebrates every favorite color."
+  },
+  "BM-092": {
+    "premise": "Teddy has a special day filled with his favorite gentle games and stories.",
+    "challenge": "The friends focus on the decorations and forget to ask what Teddy enjoys most.",
+    "activity": "They let Teddy choose a story, a song, and a quiet game through picture cards.",
+    "resolution": "Teddy's best day is built around listening to a friend's choices."
+  },
+  "BM-093": {
+    "premise": "A counting parade includes ten large picture flags, each with a number.",
+    "challenge": "The flags get mixed up when the parade is arranged.",
+    "activity": "The babies count each flag once and place them in order with a grown-up.",
+    "resolution": "The parade reaches ten with careful counting."
+  },
+  "BM-094": {
+    "premise": "The garden friends reunite to remember their favorite gentle discoveries from the season.",
+    "challenge": "Each friend remembers a different moment.",
+    "activity": "They share one memory each and place a flower picture on a season scrapbook page.",
+    "resolution": "The reunion celebrates how every friend contributed."
+  },
+  "BM-095": {
+    "premise": "A songbook has a different original tune for happy, calm, curious, and worried moments.",
+    "challenge": "The friends are unsure which song fits the feeling in a picture.",
+    "activity": "They name the feeling first, then choose a gentle rhythm that matches it.",
+    "resolution": "Music becomes one way to express and understand feelings."
+  },
+  "BM-096": {
+    "premise": "A pretend friendship photo album is made from drawings of the characters and shared adventures.",
+    "challenge": "The babies try to put every memory on the first page.",
+    "activity": "They choose one drawing for each page and tell the story behind it.",
+    "resolution": "The album becomes a lovely reminder of their friendship."
+  },
+  "BM-097": {
+    "premise": "A shape show invites each friend to present a circle, square, triangle, or star.",
+    "challenge": "Some shapes are placed beside the wrong name cards.",
+    "activity": "They compare corners, sides, and curved edges before each friend presents a shape.",
+    "resolution": "The show ends with a clear shape match."
+  },
+  "BM-098": {
+    "premise": "The friends gather their favorite story cards in a cozy collection for a rainy afternoon.",
+    "challenge": "They cannot choose which story to read first.",
+    "activity": "They create a simple order: a hello story, a play story, and a goodnight story.",
+    "resolution": "The collection makes room for every favorite moment."
+  },
+  "BM-099": {
+    "premise": "One hundred little smile cards are arranged as ten groups of ten for a season celebration.",
+    "challenge": "The babies lose count when they try to count every card at once.",
+    "activity": "They count one group at a time and mark each completed group with a bright star.",
+    "resolution": "The friends see how many happy moments they have shared."
+  },
+  "BM-100": {
+    "premise": "The friends prepare a gentle see-you-soon circle at the end of their first big series journey.",
+    "challenge": "They feel unsure how to say goodbye when more adventures may come.",
+    "activity": "They share one favorite memory, wave to the audience, and promise to meet again in another story.",
+    "resolution": "The series ends warmly with gratitude and a cheerful invitation to return."
+  }
+}
