@@ -338,6 +338,53 @@ async def upload_asset(job_id: str, asset_type: str = Form(...), file: UploadFil
 
 
 
+
+@app.post("/api/jobs/{job_id}/character-reference", dependencies=[Depends(require_dashboard_key)])
+async def upload_character_reference(job_id: str, character_id: str = Form(...), file: UploadFile = File(...)):
+    job = get_job(job_id)
+    if not job or not job.get("story_path"):
+        raise HTTPException(404, "Create the episode story pack before uploading character references.")
+    valid_ids = {item["id"] for item in load_characters()["characters"]}
+    if character_id not in valid_ids:
+        raise HTTPException(400, "Unknown character ID.")
+    if Path(file.filename or "").suffix.lower() != ".png":
+        raise HTTPException(400, "Character references must be PNG files.")
+    folder = Path(job["story_path"]).resolve().parent
+    try:
+        folder.relative_to(settings.storage_dir.resolve())
+    except ValueError:
+        raise HTTPException(403, "Character references must remain inside configured storage.")
+    target = folder / "assets" / "characters" / f"{character_id}.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    size = 0
+    with target.open("wb") as output:
+        while chunk := await file.read(1024 * 1024):
+            size += len(chunk)
+            if size > 20 * 1024 * 1024:
+                target.unlink(missing_ok=True)
+                raise HTTPException(413, "Character reference maximum size is 20 MB.")
+            output.write(chunk)
+    if size < 1024:
+        target.unlink(missing_ok=True)
+        raise HTTPException(400, "Character reference is empty or too small.")
+    manifest_path = folder / "scene_generation_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    relative = target.relative_to(folder).as_posix()
+    for item in manifest.get("character_references", []):
+        if item.get("character_id") == character_id:
+            item["reference_asset"] = relative
+            item["status"] = "uploaded"
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    prompt_path = folder / "character_prompts" / f"{character_id}.json"
+    if prompt_path.is_file():
+        prompt = json.loads(prompt_path.read_text(encoding="utf-8"))
+        prompt["reference_asset"] = relative
+        prompt["generation_status"] = "uploaded"
+        prompt_path.write_text(json.dumps(prompt, indent=2, ensure_ascii=False), encoding="utf-8")
+    return {"character_id": character_id, "status": "uploaded", "bytes": size,
+            "reference_asset": relative}
+
+
 @app.post("/api/jobs/{job_id}/assemble", dependencies=[Depends(require_dashboard_key)])
 def assemble_job(job_id: str):
     job = get_job(job_id)
