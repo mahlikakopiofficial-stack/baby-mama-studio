@@ -19,3 +19,11 @@ Use `baby-mama-studio-character-reference.svg` as the visual continuity guide fo
 ## Asset
 
 - `baby-mama-studio-character-reference.svg` — scalable visual reference sheet for Baby Mama, Baby Papa, and Teddy.
+
+
+## Character and narrator continuity
+- Baby Mama: warm medium-brown skin, dark curls, mint bow on the left, pastel-yellow romper with a visible white cloud emblem.
+- Baby Papa: warm medium-brown skin, short dark-brown curls, sky-blue romper with a small teddy-bear emblem.
+- Teddy: caramel/honey-brown plush bear, cream muzzle and tummy, bright red bow tie.
+- Keep one consistent, warm, bright narrator voice across episodes. Use clear diction, gentle energy changes, brief pauses before reveals, and a slower pace for the story takeaway.
+- Each episode's social copy includes a curiosity hook, platform-specific caption/description, topic tags and vertical-edit notes. Review all audience settings with the adult account owner before upload.
