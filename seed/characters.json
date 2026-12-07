@@ -9,27 +9,41 @@
       "Use gentle expressions and age-appropriate dialogue.",
       "Show safe, supervised environments; never depict risky imitable activities.",
       "Use original designs and licensed/original music and sound assets.",
-      "Do not resemble identifiable real children or copyrighted characters."
-    ]
+      "Do not resemble identifiable real children or copyrighted characters.",
+      "Baby Mama always wears the pastel-yellow romper with a visible white cloud emblem and mint bow on the left side; Baby Papa always wears the sky-blue romper with the small teddy emblem; Teddy is caramel/honey-brown with a cream muzzle and tummy and a red bow tie."
+    ],
+    "narration_direction": "One consistent narrator voice across the series: warm, bright, expressive, clear diction, gentle playful energy, short pauses before reveals, slower delivery for the takeaway. Avoid shouting or exaggerated baby-talk."
   },
   "characters": [
     {
       "id": "baby_mama",
       "name": "Baby Mama",
       "role": "curious little explorer",
-      "appearance": "fictional baby girl with warm medium-brown skin, round dark-brown eyes, soft round cheeks, tiny button nose and short dark curly hair",
+      "appearance": "fictional 10-month-old baby girl with warm medium-brown skin, large dark-brown eyes, soft round cheeks, tiny button nose and short dark natural curls",
       "signature": "mint-green bow on the left side of her hair",
-      "outfit": "pastel-yellow romper with a small white cloud emblem",
-      "personality": ["curious", "cheerful", "expressive", "kind", "playful"]
+      "outfit": "pastel-yellow romper with a clearly visible small white cloud emblem",
+      "personality": [
+        "curious",
+        "cheerful",
+        "expressive",
+        "kind",
+        "playful"
+      ]
     },
     {
       "id": "baby_papa",
       "name": "Baby Papa",
       "role": "playful little problem-solver",
-      "appearance": "fictional baby boy with soft dark-brown curls, large warm brown eyes, round cheeks and a gentle smile",
-      "signature": "small teddy-bear emblem",
+      "appearance": "fictional baby boy with warm medium-brown skin, large warm-brown eyes, round cheeks and short dark-brown curls",
+      "signature": "small teddy-bear emblem on chest",
       "outfit": "soft sky-blue romper",
-      "personality": ["playful", "adventurous", "thoughtful", "friendly", "patient"]
+      "personality": [
+        "playful",
+        "adventurous",
+        "thoughtful",
+        "friendly",
+        "patient"
+      ]
     },
     {
       "id": "bingo",
@@ -59,7 +73,9 @@
       "id": "teddy",
       "name": "Teddy",
       "role": "comfort toy and recurring prop",
-      "appearance": "small caramel-brown plush teddy bear with a cream tummy"
+      "appearance": "small caramel and honey-brown plush teddy bear with round ears, a soft cream muzzle and tummy, friendly dark button eyes",
+      "signature": "bright red bow tie",
+      "outfit": "soft plush teddy-bear texture; no clothing beyond the red bow tie"
     }
   ]
 }
