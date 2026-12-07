@@ -109,6 +109,13 @@ function renderJobs(jobs) {
         <label>Scene 4<input type="file" accept="video/mp4" data-upload="scene_04"></label>
         <label>Scene 5<input type="file" accept="video/mp4" data-upload="scene_05"></label>
         <label>Scene 6<input type="file" accept="video/mp4" data-upload="scene_06"></label>
+        <label>Baby Mama reference · PNG<input type="file" accept="image/png" data-character-upload="baby_mama"></label>
+        <label>Baby Papa reference · PNG<input type="file" accept="image/png" data-character-upload="baby_papa"></label>
+        <label>Bingo reference · PNG<input type="file" accept="image/png" data-character-upload="bingo"></label>
+        <label>Mimi reference · PNG<input type="file" accept="image/png" data-character-upload="mimi"></label>
+        <label>Ducky reference · PNG<input type="file" accept="image/png" data-character-upload="ducky"></label>
+        <label>Lulu reference · PNG<input type="file" accept="image/png" data-character-upload="lulu"></label>
+        <label>Teddy reference · PNG<input type="file" accept="image/png" data-character-upload="teddy"></label>
         <button class="button button-small" data-assemble>Assemble episode + Short</button>
         <button class="button button-small" data-check>Run quality check</button>
         <button class="button button-small" data-script>Open script</button>
@@ -139,7 +146,7 @@ function renderJobs(jobs) {
         await refresh();
       } catch (error) { message.textContent = error.message; }
     }));
-    card.querySelector("[data-assemble]").addEventListener("click", async () => {
+    card.querySelectorAll("[data-character-upload]").forEach(input => input.addEventListener("change", async () => {\n      if (!input.files || !input.files[0]) return;\n      const message = card.querySelector(".job-message");\n      const data = new FormData();\n      data.append("character_id", input.dataset.characterUpload);\n      data.append("file", input.files[0]);\n      try {\n        message.textContent = `Uploading ${input.dataset.characterUpload} character reference…`;\n        const result = await api(`/api/jobs/${card.dataset.job}/character-reference`, {method:"POST", body:data});\n        message.textContent = `Character reference saved: ${result.character_id}.`;\n      } catch (error) { message.textContent = error.message; }\n    }));\n    card.querySelector("[data-assemble]").addEventListener("click", async () => {
       const message = card.querySelector(".job-message");
       try {
         message.textContent = "Assembling six scenes, full narration and separate vertical Short…";
