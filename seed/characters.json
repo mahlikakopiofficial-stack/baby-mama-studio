@@ -1,0 +1,65 @@
+{
+  "series": {
+    "name": "Baby Mama & Baby Papa",
+    "tagline": "Two little characters. One big adventure!",
+    "tone": "warm, playful, gentle, curious and family-friendly",
+    "visual_style": "original polished 3D family animation with soft cinematic lighting",
+    "continuity_rules": [
+      "Keep faces, hair, signature accessories and outfit colors consistent in every episode.",
+      "Use gentle expressions and age-appropriate dialogue.",
+      "Show safe, supervised environments; never depict risky imitable activities.",
+      "Use original designs and licensed/original music and sound assets.",
+      "Do not resemble identifiable real children or copyrighted characters."
+    ]
+  },
+  "characters": [
+    {
+      "id": "baby_mama",
+      "name": "Baby Mama",
+      "role": "curious little explorer",
+      "appearance": "fictional baby girl with warm medium-brown skin, round dark-brown eyes, soft round cheeks, tiny button nose and short dark curly hair",
+      "signature": "mint-green bow on the left side of her hair",
+      "outfit": "pastel-yellow romper with a small white cloud emblem",
+      "personality": ["curious", "cheerful", "expressive", "kind", "playful"]
+    },
+    {
+      "id": "baby_papa",
+      "name": "Baby Papa",
+      "role": "playful little problem-solver",
+      "appearance": "fictional baby boy with soft dark-brown curls, large warm brown eyes, round cheeks and a gentle smile",
+      "signature": "small teddy-bear emblem",
+      "outfit": "soft sky-blue romper",
+      "personality": ["playful", "adventurous", "thoughtful", "friendly", "patient"]
+    },
+    {
+      "id": "bingo",
+      "name": "Bingo",
+      "role": "gentle puppy friend",
+      "appearance": "small honey-colored puppy with floppy ears and a teal collar"
+    },
+    {
+      "id": "mimi",
+      "name": "Mimi",
+      "role": "helpful mouse friend",
+      "appearance": "tiny soft-grey mouse with a lilac scarf"
+    },
+    {
+      "id": "ducky",
+      "name": "Ducky",
+      "role": "cheerful bath-time friend",
+      "appearance": "small sunny-yellow rubber duck with an orange beak"
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "role": "garden friend",
+      "appearance": "gentle lavender butterfly with rounded wings"
+    },
+    {
+      "id": "teddy",
+      "name": "Teddy",
+      "role": "comfort toy and recurring prop",
+      "appearance": "small caramel-brown plush teddy bear with a cream tummy"
+    }
+  ]
+}
