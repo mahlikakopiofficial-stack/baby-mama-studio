@@ -117,6 +117,8 @@ function renderJobs(jobs) {
         <label>Lulu reference · PNG<input type="file" accept="image/png" data-character-upload="lulu"></label>
         <label>Teddy reference · PNG<input type="file" accept="image/png" data-character-upload="teddy"></label>
         <button class="button button-small" data-assemble>Assemble episode + Short</button>
+        <button class="button button-small" data-download="master">Download YouTube master</button>
+        <button class="button button-small" data-download="short">Download vertical Short</button>
         <button class="button button-small" data-check>Run quality check</button>
         <button class="button button-small" data-script>Open script</button>
         <button class="button button-small" data-pack>Download production pack</button>
@@ -144,6 +146,23 @@ function renderJobs(jobs) {
           message.textContent = "Upload complete. Add the other format to run QA automatically.";
         }
         await refresh();
+      } catch (error) { message.textContent = error.message; }
+    }));
+    card.querySelectorAll("[data-download]").forEach(button => button.addEventListener("click", async () => {
+      const message = card.querySelector(".job-message");
+      try {
+        message.textContent = "Preparing download…";
+        const endpoint = "/api/jobs/" + card.dataset.job + "/render/" + button.dataset.download;
+        const key = localStorage.getItem("babyMamaDashboardKey");
+        const response = await fetch(endpoint, {headers: key ? {Authorization: "Bearer " + key} : {}});
+        if (!response.ok) throw new Error("Render is not ready yet.");
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = button.dataset.download === "master" ? "baby-mama-master.mp4" : "baby-mama-short.mp4";
+        link.click();
+        URL.revokeObjectURL(url);
+        message.textContent = "Download started.";
       } catch (error) { message.textContent = error.message; }
     }));
     card.querySelectorAll("[data-character-upload]").forEach(input => input.addEventListener("change", async () => {
