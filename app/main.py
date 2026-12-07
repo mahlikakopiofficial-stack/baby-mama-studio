@@ -200,7 +200,8 @@ def download_production_pack(job_id: str):
     buffer = BytesIO()
     include = ["script.md", "shotlist.json", "voice_lines.json", "narration.txt",
                "short_script.txt", "social_copy.json", "render_manifest.json",
-               "scene_generation_manifest.json", "voiceover.mp3", "subtitles.srt"]
+               "scene_generation_manifest.json", "voiceover.mp3", "subtitles.srt",
+               "short_voiceover.mp3", "short_subtitles.srt"]
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for name in include:
             path = folder / name
@@ -301,13 +302,16 @@ async def upload_asset(job_id: str, asset_type: str = Form(...), file: UploadFil
     if not job:
         raise HTTPException(404, "Job not found.")
     destinations = {"master_video": "master.mp4", "vertical_video": "vertical.mp4"}
+    destinations.update({f"scene_{index:02}": f"assets/scenes/scene-{index:02}.mp4"
+                         for index in range(1, 7)})
     if asset_type not in destinations:
-        raise HTTPException(400, "asset_type must be master_video or vertical_video.")
+        raise HTTPException(400, "asset_type must be master_video, vertical_video or scene_01 through scene_06.")
     if Path(file.filename or "").suffix.lower() != ".mp4":
         raise HTTPException(400, "Upload MP4 files only.")
     folder = settings.storage_dir / job_id
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / destinations[asset_type]
+    path.parent.mkdir(parents=True, exist_ok=True)
     size = 0
     with path.open("wb") as output:
         while chunk := await file.read(1024 * 1024):
@@ -319,15 +323,42 @@ async def upload_asset(job_id: str, asset_type: str = Form(...), file: UploadFil
     if size < 1024:
         path.unlink(missing_ok=True)
         raise HTTPException(400, "Uploaded file is empty.")
-    field = "master_path" if asset_type == "master_video" else "vertical_path"
-    update_job(job_id, **{field: str(path)}, status="review_required", stage="asset_uploaded")
-    latest = get_job(job_id)
-    automatic_check = None
-    if latest.get("master_path") and latest.get("vertical_path"):
-        automatic_check = _run_quality_check(job_id)
+    if asset_type in {"master_video", "vertical_video"}:
+        field = "master_path" if asset_type == "master_video" else "vertical_path"
+        update_job(job_id, **{field: str(path)}, status="review_required", stage="asset_uploaded")
+        latest = get_job(job_id)
+        automatic_check = None
+        if latest.get("master_path") and latest.get("vertical_path"):
+            automatic_check = _run_quality_check(job_id)
+    else:
+        update_job(job_id, status="review_required", stage=f"{asset_type}_uploaded")
+        automatic_check = None
     return {"asset_type": asset_type, "bytes": size, "status": "uploaded",
             "quality_check": automatic_check}
 
+
+
+@app.post("/api/jobs/{job_id}/assemble", dependencies=[Depends(require_dashboard_key)])
+def assemble_job(job_id: str):
+    job = get_job(job_id)
+    if not job or not job.get("story_path"):
+        raise HTTPException(404, "Create the episode story pack before assembly.")
+    folder = Path(job["story_path"]).resolve().parent
+    try:
+        folder.relative_to(settings.storage_dir.resolve())
+    except ValueError:
+        raise HTTPException(403, "Episode assets must remain inside configured storage.")
+    try:
+        from scripts.assemble_episode import assemble
+        result = assemble(folder, settings.ffmpeg_bin)
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        raise HTTPException(409, str(exc))
+    master_path = str(folder / result["master_video"])
+    vertical_path = str(folder / result["vertical_video"])
+    update_job(job_id, master_path=master_path, vertical_path=vertical_path,
+               status="review_required", stage="assembled")
+    report = _run_quality_check(job_id)
+    return {"status": "assembled", "assembly": result, "quality_check": report}
 
 @app.post("/api/jobs/{job_id}/quality-check", dependencies=[Depends(require_dashboard_key)])
 def quality_check(job_id: str):
