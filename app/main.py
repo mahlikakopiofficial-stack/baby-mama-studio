@@ -213,6 +213,10 @@ def download_production_pack(job_id: str):
                 for path in sorted(source.glob("*.json")):
                     archive.write(path, arcname=str(Path(subfolder) / path.name))
         archive.write(ROOT / "seed" / "characters.json", arcname="characters.json")
+        reference_dir = folder / "assets" / "characters"
+        if reference_dir.is_dir():
+            for path in sorted(reference_dir.glob("*.png")):
+                archive.write(path, arcname=str(Path("assets") / "characters" / path.name))
     buffer.seek(0)
     return StreamingResponse(
         buffer, media_type="application/zip",
@@ -436,6 +440,27 @@ def assemble_job(job_id: str):
                status="review_required", stage="assembled")
     report = _run_quality_check(job_id)
     return {"status": "assembled", "assembly": result, "quality_check": report}
+
+@app.get("/api/jobs/{job_id}/render/{kind}", dependencies=[Depends(require_dashboard_key)])
+def download_render(job_id: str, kind: str):
+    job = get_job(job_id)
+    if not job:
+        raise HTTPException(404, "Job not found.")
+    fields = {"master": "master_path", "short": "vertical_path"}
+    if kind not in fields:
+        raise HTTPException(400, "Render kind must be master or short.")
+    raw_path = job.get(fields[kind])
+    if not raw_path:
+        raise HTTPException(404, "This render is not ready.")
+    path = Path(raw_path).resolve()
+    try:
+        path.relative_to(settings.storage_dir.resolve())
+    except ValueError:
+        raise HTTPException(403, "Render must remain inside configured storage.")
+    if not path.is_file():
+        raise HTTPException(404, "Render file is missing.")
+    return FileResponse(path, media_type="video/mp4", filename=path.name)
+
 
 @app.post("/api/jobs/{job_id}/quality-check", dependencies=[Depends(require_dashboard_key)])
 def quality_check(job_id: str):
