@@ -43,6 +43,7 @@ The dashboard lets you:
 
 ## API
 - `GET /health`
+- `GET /api/configuration` — reports missing integrations without exposing secrets.
 - `GET /api/episodes`
 - `POST /api/jobs` — `{"episode_id":"BM-001"}`
 - `POST /api/jobs/batch` — `{"episode_ids":["BM-001","BM-002"]}`
@@ -58,4 +59,4 @@ The dashboard lets you:
 `pip install -r requirements.txt pytest`, then `pytest -q`.
 
 ## Security
-Never commit `.env`, OAuth tokens, client-secret files, access tokens, private media or personal information. See `docs/SAFETY_AND_PUBLISHING.md`, `docs/PROVIDERS.md` and `docs/OPERATIONS.md`.
+Never commit `.env`, OAuth tokens, client-secret files, access tokens, private media or personal information. See `docs/SAFETY_AND_PUBLISHING.md`, `docs/PROVIDERS.md`, `docs/OPERATIONS.md`, `docs/CLOUD_DEPLOYMENT.md` and `docs/CONNECTION_CHECKLIST.md`.
