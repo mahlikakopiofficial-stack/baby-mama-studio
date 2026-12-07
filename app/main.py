@@ -200,12 +200,17 @@ def download_production_pack(job_id: str):
     buffer = BytesIO()
     include = ["script.md", "shotlist.json", "voice_lines.json", "narration.txt",
                "short_script.txt", "social_copy.json", "render_manifest.json",
-               "voiceover.mp3", "subtitles.srt"]
+               "scene_generation_manifest.json", "voiceover.mp3", "subtitles.srt"]
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for name in include:
             path = folder / name
             if path.is_file():
                 archive.write(path, arcname=name)
+        for subfolder in ("scene_prompts", "character_prompts"):
+            source = folder / subfolder
+            if source.is_dir():
+                for path in sorted(source.glob("*.json")):
+                    archive.write(path, arcname=str(Path(subfolder) / path.name))
         archive.write(ROOT / "seed" / "characters.json", arcname="characters.json")
     buffer.seek(0)
     return StreamingResponse(
