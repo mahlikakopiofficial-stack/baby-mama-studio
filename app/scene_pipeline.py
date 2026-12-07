@@ -47,13 +47,15 @@ def build_scene_generation_pack(episode_id: str, episode_title: str, scenes: lis
             "reference_asset": reference_path, "status": "missing"
         })
 
+    name_to_id = {_slug(item.get("name", "")): _slug(item.get("id", item.get("name", "character")))
+                  for item in characters}
     scene_records = []
     for scene in scenes:
         number = int(scene["scene"])
+        scene_character_ids = {name_to_id.get(_slug(name), _slug(name))
+                               for name in scene.get("characters", [])}
         refs = [item["reference_asset"] for item in character_assets
-                if item["character_id"] in {
-                    _slug(name) for name in scene.get("characters", [])
-                }]
+                if item["character_id"] in scene_character_ids]
         record = {
             "episode_id": episode_id,
             "episode_title": episode_title,
